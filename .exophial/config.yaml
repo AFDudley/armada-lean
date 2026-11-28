@@ -35,12 +35,6 @@ gate:
   # (exophial docs/plans/nix-images.md, D7). .exophial/gate/Dockerfile is kept, unused.
   image: flake
 
-# The omp worker in a container takes its Anthropic token only from this command
-# (DispatcherConfig.credential_command). Without it no /credential is mounted and
-# the worker exits with "No API key found for anthropic" (aln-9b1, 2026-10-28).
-credential:
-  command: ["omp", "token", "anthropic"]
-
 # Where `exophial spec generate` writes unified spec instances (repo-relative).
 spec_dir: "contracts/specs"
 
@@ -105,15 +99,28 @@ worker_model:
   routing:
     default: default
 
-# Per-tier worker/judge backend overrides so `hydrogen`/`flash` run on AgyBackend
-# alongside `gpu5090` on OmpBackend.
+# Per-tier worker backend overrides and per-tier credential-refresh commands
+# (exo-db20) so `hydrogen`/`flash` run on AgyBackend alongside `default`/`frontier`
+# on OmpBackend with zero cross-harness credential clobbering.
 workers:
   hydrogen:
     backend: agy
     model: "gemini-4-hydrogen-high"
+    credential:
+      command: ["cat", "/home/rix/.gemini/antigravity-cli/antigravity-oauth-token"]
   flash:
     backend: agy
     model: "gemini-3.8-flash-high"
+    credential:
+      command: ["cat", "/home/rix/.gemini/antigravity-cli/antigravity-oauth-token"]
+  default:
+    backend: omp
+    credential:
+      command: ["omp", "token", "anthropic"]
+  frontier:
+    backend: omp
+    credential:
+      command: ["omp", "token", "anthropic"]
 
 # The ONE LLM transport this deployment reaches a model through (exo-698c / ADR
 # docs/decisions/2026-07-16-llm-transport-seam.md). Config-selected, fail-loud: a
