@@ -1,0 +1,1424 @@
+tv_finsg(accepts, accept).
+tv_infpl(accept, accept).
+tv_pp(accepted, accept).
+iv_finsg(accepts, accept).
+iv_infpl(accept, accept).
+tv_finsg(adapts, adapt).
+tv_infpl(adapt, adapt).
+tv_pp(adapted, adapt).
+iv_finsg(adapts, adapt).
+iv_infpl(adapt, adapt).
+tv_finsg(adds, add).
+tv_infpl(add, add).
+tv_pp(added, add).
+iv_finsg(adds, add).
+iv_infpl(add, add).
+tv_finsg(addresses, address).
+tv_infpl(address, address).
+tv_pp(addressed, address).
+noun_sg(address, address, neutr).
+noun_pl(addresses, address, neutr).
+noun_sg(adjudicator, adjudicator, neutr).
+noun_pl(adjudicators, adjudicator, neutr).
+noun_sg(adv, adv, neutr).
+noun_pl(advs, adv, neutr).
+noun_sg('adv-move', 'adv-move', neutr).
+noun_pl('adv-moves', 'adv-move', neutr).
+tv_finsg(affords, afford).
+tv_infpl(afford, afford).
+tv_pp(afforded, afford).
+noun_sg('affords-when-fully-funded', 'affords-when-fully-funded', neutr).
+noun_pl('affords-when-fully-fundeds', 'affords-when-fully-funded', neutr).
+noun_sg('after-spend', 'after-spend', neutr).
+noun_pl('after-spends', 'after-spend', neutr).
+noun_sg(ahead, ahead, neutr).
+noun_pl(aheads, ahead, neutr).
+noun_sg('ahead-of', 'ahead-of', neutr).
+noun_pl('ahead-ofs', 'ahead-of', neutr).
+noun_sg('alias-hypothesis', 'alias-hypothesis', neutr).
+noun_pl('alias-hypotheses', 'alias-hypothesis', neutr).
+noun_sg(all, all, neutr).
+noun_pl(alls, all, neutr).
+noun_sg('all-output', 'all-output', neutr).
+noun_pl('all-outputs', 'all-output', neutr).
+noun_sg('allocation-of-eq-nil-of-is-external', 'allocation-of-eq-nil-of-is-external', neutr).
+noun_pl('allocation-of-eq-nil-of-is-externals', 'allocation-of-eq-nil-of-is-external', neutr).
+noun_sg(allows, allows, neutr).
+noun_pl(allowses, allows, neutr).
+noun_sg('allows-b', 'allows-b', neutr).
+noun_pl('allows-bs', 'allows-b', neutr).
+tv_finsg(analyzes, analyze).
+tv_infpl(analyze, analyze).
+tv_pp(analyzed, analyze).
+iv_finsg(analyzes, analyze).
+iv_infpl(analyze, analyze).
+noun_sg(and, and, neutr).
+noun_pl(ands, and, neutr).
+noun_sg('app-data', 'app-data', neutr).
+noun_pl('app-datas', 'app-data', neutr).
+noun_sg('app-ic', 'app-ic', neutr).
+noun_pl('app-ics', 'app-ic', neutr).
+noun_sg('app-id', 'app-id', neutr).
+noun_pl('app-ids', 'app-id', neutr).
+noun_sg('app-ir', 'app-ir', neutr).
+noun_pl('app-irs', 'app-ir', neutr).
+tv_finsg(applies, apply).
+tv_infpl(apply, apply).
+tv_pp(applied, apply).
+iv_finsg(applies, apply).
+iv_infpl(apply, apply).
+noun_sg('apply-all-sublist', 'apply-all-sublist', neutr).
+noun_pl('apply-all-sublists', 'apply-all-sublist', neutr).
+noun_sg('apply-backward-refinement', 'apply-backward-refinement', neutr).
+noun_pl('apply-backward-refinements', 'apply-backward-refinement', neutr).
+noun_sg('apply-backward-refinement-run', 'apply-backward-refinement-run', neutr).
+noun_pl('apply-backward-refinement-runs', 'apply-backward-refinement-run', neutr).
+noun_sg('apply-challenge-equation', 'apply-challenge-equation', neutr).
+noun_pl('apply-challenge-equations', 'apply-challenge-equation', neutr).
+noun_sg('apply-checkpoint-equation', 'apply-checkpoint-equation', neutr).
+noun_pl('apply-checkpoint-equations', 'apply-checkpoint-equation', neutr).
+noun_sg('apply-conclude-equation', 'apply-conclude-equation', neutr).
+noun_pl('apply-conclude-equations', 'apply-conclude-equation', neutr).
+noun_sg('apply-deposit-equation', 'apply-deposit-equation', neutr).
+noun_pl('apply-deposit-equations', 'apply-deposit-equation', neutr).
+noun_sg('apply-forward-refinement', 'apply-forward-refinement', neutr).
+noun_pl('apply-forward-refinements', 'apply-forward-refinement', neutr).
+noun_sg('apply-reclaim-equation', 'apply-reclaim-equation', neutr).
+noun_pl('apply-reclaim-equations', 'apply-reclaim-equation', neutr).
+noun_sg('apply-set-fee-ratio-frame', 'apply-set-fee-ratio-frame', neutr).
+noun_pl('apply-set-fee-ratio-frames', 'apply-set-fee-ratio-frame', neutr).
+noun_sg('apply-set-fee-ratio-not-admin', 'apply-set-fee-ratio-not-admin', neutr).
+noun_pl('apply-set-fee-ratio-not-admins', 'apply-set-fee-ratio-not-admin', neutr).
+noun_sg('apply-tick-equation', 'apply-tick-equation', neutr).
+noun_pl('apply-tick-equations', 'apply-tick-equation', neutr).
+noun_sg('apply-transfer-equation', 'apply-transfer-equation', neutr).
+noun_pl('apply-transfer-equations', 'apply-transfer-equation', neutr).
+noun_sg(args, args, neutr).
+noun_pl(argses, args, neutr).
+noun_sg(assumption, assumption, neutr).
+noun_pl(assumptions, assumption, neutr).
+noun_sg(at, at, neutr).
+noun_pl(ats, at, neutr).
+noun_sg('at-least', 'at-least', neutr).
+noun_pl('at-leasts', 'at-least', neutr).
+tv_finsg(balances, balance).
+tv_infpl(balance, balance).
+tv_pp(balanced, balance).
+noun_sg(balance, balance, neutr).
+noun_pl(balances, balance, neutr).
+noun_sg('balances-absent-zero', 'balances-absent-zero', neutr).
+noun_pl('balances-absent-zeros', 'balances-absent-zero', neutr).
+noun_sg('balances-total-split', 'balances-total-split', neutr).
+noun_pl('balances-total-splits', 'balances-total-split', neutr).
+noun_sg('balances-virtual-zero', 'balances-virtual-zero', neutr).
+noun_pl('balances-virtual-zeros', 'balances-virtual-zero', neutr).
+noun_sg(base, base, neutr).
+noun_pl(bases, base, neutr).
+noun_sg(below, below, neutr).
+noun_pl(belows, below, neutr).
+tv_finsg(binds, bind).
+tv_infpl(bind, bind).
+tv_pp(bound, bind).
+noun_sg(bound, bound, neutr).
+noun_pl(bounds, bound, neutr).
+noun_sg('bound-params', 'bound-params', neutr).
+noun_pl('bound-paramses', 'bound-params', neutr).
+noun_sg(by, by, neutr).
+noun_pl(bies, by, neutr).
+noun_sg('by-both', 'by-both', neutr).
+noun_pl('by-boths', 'by-both', neutr).
+noun_sg('by-key', 'by-key', neutr).
+noun_pl('by-keys', 'by-key', neutr).
+noun_sg('by-tactic', 'by-tactic', neutr).
+noun_pl('by-tactics', 'by-tactic', neutr).
+noun_sg('c-f', 'c-f', neutr).
+noun_pl('c-fs', 'c-f', neutr).
+noun_sg('c-lwf', 'c-lwf', neutr).
+noun_pl('c-lwfs', 'c-lwf', neutr).
+tv_finsg(calls, call).
+tv_infpl(call, call).
+tv_pp(called, call).
+iv_finsg(calls, call).
+iv_infpl(call, call).
+noun_sg(call, call, neutr).
+noun_pl(calls, call, neutr).
+tv_finsg(cans, can).
+tv_infpl(can, can).
+tv_pp(could, can).
+noun_sg(capable, capable, neutr).
+noun_pl(capables, capable, neutr).
+noun_sg(carrier, carrier, neutr).
+noun_pl(carriers, carrier, neutr).
+tv_finsg(casts, cast).
+tv_infpl(cast, cast).
+tv_pp(cast, cast).
+noun_sg(chain, chain, neutr).
+noun_pl(chains, chain, neutr).
+tv_finsg(challenges, challenge).
+tv_infpl(challenge, challenge).
+tv_pp(challenged, challenge).
+iv_finsg(challenges, challenge).
+iv_infpl(challenge, challenge).
+noun_sg(challenge, challenge, neutr).
+noun_pl(challenges, challenge, neutr).
+noun_sg('challenge-can-happen', 'challenge-can-happen', neutr).
+noun_pl('challenge-can-happens', 'challenge-can-happen', neutr).
+noun_sg('challenge-effect', 'challenge-effect', neutr).
+noun_pl('challenge-effects', 'challenge-effect', neutr).
+noun_sg('challenge-fails-when-finalized', 'challenge-fails-when-finalized', neutr).
+noun_pl('challenge-fails-when-finalizeds', 'challenge-fails-when-finalized', neutr).
+noun_sg('challenge-in-progress-before-deadline', 'challenge-in-progress-before-deadline', neutr).
+noun_pl('challenge-in-progress-before-deadlines', 'challenge-in-progress-before-deadline', neutr).
+noun_sg('challenge-requires', 'challenge-requires', neutr).
+noun_pl('challenge-requireses', 'challenge-requires', neutr).
+tv_finsg(channels, channel).
+tv_infpl(channel, channel).
+tv_pp(channelled, channel).
+noun_sg(channel, channel, neutr).
+noun_pl(channels, channel, neutr).
+noun_sg('channel-address-inj', 'channel-address-inj', neutr).
+noun_pl('channel-address-injs', 'channel-address-inj', neutr).
+noun_sg('channel-address-ne-external', 'channel-address-ne-external', neutr).
+noun_pl('channel-address-ne-externals', 'channel-address-ne-external', neutr).
+noun_sg('channel-balance-falls-only-by-redistribution', 'channel-balance-falls-only-by-redistribution', neutr).
+noun_pl('channel-balance-falls-only-by-redistributions', 'channel-balance-falls-only-by-redistribution', neutr).
+noun_sg('channel-finalizability-case', 'channel-finalizability-case', neutr).
+noun_pl('channel-finalizability-cases', 'channel-finalizability-case', neutr).
+noun_sg('channel-kind', 'channel-kind', neutr).
+noun_pl('channel-kinds', 'channel-kind', neutr).
+noun_sg('channel-status', 'channel-status', neutr).
+noun_pl('channel-statuses', 'channel-status', neutr).
+noun_sg('checkpoint-can-happen', 'checkpoint-can-happen', neutr).
+noun_pl('checkpoint-can-happens', 'checkpoint-can-happen', neutr).
+noun_sg('checkpoint-requires', 'checkpoint-requires', neutr).
+noun_pl('checkpoint-requireses', 'checkpoint-requires', neutr).
+noun_sg(citation, citation, neutr).
+noun_pl(citations, citation, neutr).
+tv_finsg(claims, claim).
+tv_infpl(claim, claim).
+tv_pp(claimed, claim).
+tv_finsg(cleans, clean).
+tv_infpl(clean, clean).
+tv_pp(cleaned, clean).
+iv_finsg(cleans, clean).
+iv_infpl(clean, clean).
+tv_finsg(closes, close).
+tv_infpl(close, close).
+tv_pp(closed, close).
+iv_finsg(closes, close).
+iv_infpl(close, close).
+noun_sg(coin, coin, neutr).
+noun_pl(coins, coin, neutr).
+tv_finsg(collects, collect).
+tv_infpl(collect, collect).
+tv_pp(collected, collect).
+iv_finsg(collects, collect).
+iv_infpl(collect, collect).
+noun_sg(commitment, commitment, neutr).
+noun_pl(commitments, commitment, neutr).
+noun_sg('commitment-owner-inj', 'commitment-owner-inj', neutr).
+noun_pl('commitment-owner-injs', 'commitment-owner-inj', neutr).
+noun_sg('commitment-preimage', 'commitment-preimage', neutr).
+noun_pl('commitment-preimages', 'commitment-preimage', neutr).
+noun_sg(committed, committed, neutr).
+noun_pl(committeds, committed, neutr).
+noun_sg(complete, complete, neutr).
+noun_pl(completes, complete, neutr).
+noun_sg('compute-global-data', 'compute-global-data', neutr).
+noun_pl('compute-global-datas', 'compute-global-data', neutr).
+tv_finsg(concludes, conclude).
+tv_infpl(conclude, conclude).
+tv_pp(concluded, conclude).
+iv_finsg(concludes, conclude).
+iv_infpl(conclude, conclude).
+noun_sg('conclude-can-happen', 'conclude-can-happen', neutr).
+noun_pl('conclude-can-happens', 'conclude-can-happen', neutr).
+noun_sg('conclude-moves-no-value', 'conclude-moves-no-value', neutr).
+noun_pl('conclude-moves-no-values', 'conclude-moves-no-value', neutr).
+noun_sg('conclude-needs-all', 'conclude-needs-all', neutr).
+noun_pl('conclude-needs-alls', 'conclude-needs-all', neutr).
+noun_sg('conclude-requires', 'conclude-requires', neutr).
+noun_pl('conclude-requireses', 'conclude-requires', neutr).
+noun_sg('conclude-transfer-pay', 'conclude-transfer-pay', neutr).
+noun_pl('conclude-transfer-pays', 'conclude-transfer-pay', neutr).
+noun_sg('concluded-universally-finalizable', 'concluded-universally-finalizable', neutr).
+noun_pl('concluded-universally-finalizables', 'concluded-universally-finalizable', neutr).
+noun_sg('conclusion-proof-finalizable', 'conclusion-proof-finalizable', neutr).
+noun_pl('conclusion-proof-finalizables', 'conclusion-proof-finalizable', neutr).
+noun_sg('cond-step-invariant', 'cond-step-invariant', neutr).
+noun_pl('cond-step-invariants', 'cond-step-invariant', neutr).
+iv_finsg(conflicts, conflict).
+iv_infpl(conflict, conflict).
+noun_sg('conjunct-info', 'conjunct-info', neutr).
+noun_pl('conjunct-infos', 'conjunct-info', neutr).
+noun_sg(conjuncts, conjuncts, neutr).
+noun_pl(conjunctses, conjuncts, neutr).
+noun_sg(consensus, consensus, neutr).
+noun_pl(consensuses, consensus, neutr).
+noun_sg('consensus-channel-stays-open', 'consensus-channel-stays-open', neutr).
+noun_pl('consensus-channel-stays-opens', 'consensus-channel-stays-open', neutr).
+noun_sg('consensus-enabled-outcome', 'consensus-enabled-outcome', neutr).
+noun_pl('consensus-enabled-outcomes', 'consensus-enabled-outcome', neutr).
+noun_sg('consensus-member', 'consensus-member', neutr).
+noun_pl('consensus-members', 'consensus-member', neutr).
+noun_sg('consensus-rule', 'consensus-rule', neutr).
+noun_pl('consensus-rules', 'consensus-rule', neutr).
+noun_sg('consensus-rules-support-window', 'consensus-rules-support-window', neutr).
+noun_pl('consensus-rules-support-windows', 'consensus-rules-support-window', neutr).
+tv_finsg(conserves, conserve).
+tv_infpl(conserve, conserve).
+tv_pp(conserved, conserve).
+noun_sg(conserving, conserving, neutr).
+noun_pl(conservings, conserving, neutr).
+noun_sg(constant, constant, neutr).
+noun_pl(constants, constant, neutr).
+noun_sg(constrained, constrained, neutr).
+noun_pl(constraineds, constrained, neutr).
+tv_finsg(contracts, contract).
+tv_infpl(contract, contract).
+tv_pp(contracted, contract).
+iv_finsg(contracts, contract).
+iv_infpl(contract, contract).
+noun_sg('contract-state', 'contract-state', neutr).
+noun_pl('contract-states', 'contract-state', neutr).
+noun_sg('core-invariant', 'core-invariant', neutr).
+noun_pl('core-invariants', 'core-invariant', neutr).
+tv_finsg(counts, count).
+tv_infpl(count, count).
+tv_pp(counted, count).
+iv_finsg(counts, count).
+iv_infpl(count, count).
+noun_sg('cover-pay', 'cover-pay', neutr).
+noun_pl('cover-pays', 'cover-pay', neutr).
+tv_finsg(credits, credit).
+tv_infpl(credit, credit).
+tv_pp(credited, credit).
+noun_sg(ctx, ctx, neutr).
+noun_pl(ctxes, ctx, neutr).
+noun_sg('dag-outcome-network', 'dag-outcome-network', neutr).
+noun_pl('dag-outcome-networks', 'dag-outcome-network', neutr).
+tv_finsg(debits, debit).
+tv_infpl(debit, debit).
+tv_pp(debited, debit).
+noun_sg(decide, decide, neutr).
+noun_pl(decides, decide, neutr).
+noun_sg('decide-goal', 'decide-goal', neutr).
+noun_pl('decide-goals', 'decide-goal', neutr).
+noun_sg('decision-scope-linter', 'decision-scope-linter', neutr).
+noun_pl('decision-scope-linters', 'decision-scope-linter', neutr).
+noun_sg(decl, decl, neutr).
+noun_pl(decls, decl, neutr).
+noun_sg('decl-info', 'decl-info', neutr).
+noun_pl('decl-infos', 'decl-info', neutr).
+tv_finsg(deposits, deposit).
+tv_infpl(deposit, deposit).
+tv_pp(deposited, deposit).
+iv_finsg(deposits, deposit).
+iv_infpl(deposit, deposit).
+noun_sg('deposit-bounds-value', 'deposit-bounds-value', neutr).
+noun_pl('deposit-bounds-values', 'deposit-bounds-value', neutr).
+noun_sg('deposit-can-happen', 'deposit-can-happen', neutr).
+noun_pl('deposit-can-happens', 'deposit-can-happen', neutr).
+noun_sg('deposit-effect', 'deposit-effect', neutr).
+noun_pl('deposit-effects', 'deposit-effect', neutr).
+noun_sg('deposit-requires-expected-held', 'deposit-requires-expected-held', neutr).
+noun_pl('deposit-requires-expected-helds', 'deposit-requires-expected-held', neutr).
+noun_sg('deposit-respects-funding-order', 'deposit-respects-funding-order', neutr).
+noun_pl('deposit-respects-funding-orders', 'deposit-respects-funding-order', neutr).
+noun_sg('deposit-to-external-fails', 'deposit-to-external-fails', neutr).
+noun_pl('deposit-to-external-failses', 'deposit-to-external-fails', neutr).
+noun_sg('deposits-in-order-succeed', 'deposits-in-order-succeed', neutr).
+noun_pl('deposits-in-order-succeeds', 'deposits-in-order-succeed', neutr).
+noun_sg(desirable, desirable, neutr).
+noun_pl(desirables, desirable, neutr).
+noun_sg(dests, dests, neutr).
+noun_pl(destses, dests, neutr).
+noun_sg('directly-funded-pay', 'directly-funded-pay', neutr).
+noun_pl('directly-funded-pays', 'directly-funded-pay', neutr).
+noun_sg('distinct-leaves-distinct-nullifier', 'distinct-leaves-distinct-nullifier', neutr).
+noun_pl('distinct-leaves-distinct-nullifiers', 'distinct-leaves-distinct-nullifier', neutr).
+noun_sg('donation-attack-unprofitable', 'donation-attack-unprofitable', neutr).
+noun_pl('donation-attack-unprofitables', 'donation-attack-unprofitable', neutr).
+noun_sg('donation-attack-unprofitable-post-fix', 'donation-attack-unprofitable-post-fix', neutr).
+noun_pl('donation-attack-unprofitable-post-fixes', 'donation-attack-unprofitable-post-fix', neutr).
+noun_sg('donation-loss-bound', 'donation-loss-bound', neutr).
+noun_pl('donation-loss-bounds', 'donation-loss-bound', neutr).
+tv_finsg(edges, edge).
+tv_infpl(edge, edge).
+tv_pp(edged, edge).
+iv_finsg(edges, edge).
+iv_infpl(edge, edge).
+noun_sg(effect, effect, neutr).
+noun_pl(effects, effect, neutr).
+noun_sg(empty, empty, neutr).
+noun_pl(empties, empty, neutr).
+noun_sg('empty-leaf', 'empty-leaf', neutr).
+noun_pl('empty-leafs', 'empty-leaf', neutr).
+tv_finsg(enables, enable).
+tv_infpl(enable, enable).
+tv_pp(enabled, enable).
+noun_sg(enabled, enabled, neutr).
+noun_pl(enableds, enabled, neutr).
+tv_finsg(ends, end).
+tv_infpl(end, end).
+tv_pp(ended, end).
+iv_finsg(ends, end).
+iv_infpl(end, end).
+noun_sg('end-user', 'end-user', neutr).
+noun_pl('end-users', 'end-user', neutr).
+noun_sg('end-user-inv', 'end-user-inv', neutr).
+noun_pl('end-user-invs', 'end-user-inv', neutr).
+noun_sg('end-user-ready', 'end-user-ready', neutr).
+noun_pl('end-user-readies', 'end-user-ready', neutr).
+noun_sg(entry, entry, neutr).
+noun_pl(entries, entry, neutr).
+noun_sg(eq, eq, neutr).
+noun_pl(eqs, eq, neutr).
+noun_sg(error, error, neutr).
+noun_pl(errors, error, neutr).
+noun_sg(excluded, excluded, neutr).
+noun_pl(excludeds, excluded, neutr).
+noun_sg(exhausted, exhausted, neutr).
+noun_pl(exhausteds, exhausted, neutr).
+tv_finsg(exits, exit).
+tv_infpl(exit, exit).
+tv_pp(exited, exit).
+iv_finsg(exits, exit).
+iv_infpl(exit, exit).
+noun_sg('exit-ready', 'exit-ready', neutr).
+noun_pl('exit-readies', 'exit-ready', neutr).
+tv_finsg(expects, expect).
+tv_infpl(expect, expect).
+tv_pp(expected, expect).
+tv_finsg(extends, extend).
+tv_infpl(extend, extend).
+tv_pp(extended, extend).
+noun_sg(external, external, neutr).
+noun_pl(externals, external, neutr).
+noun_sg('external-b', 'external-b', neutr).
+noun_pl('external-bs', 'external-b', neutr).
+noun_sg(fact, fact, neutr).
+noun_pl(facts, fact, neutr).
+noun_sg('failed-op-no-effect', 'failed-op-no-effect', neutr).
+noun_pl('failed-op-no-effects', 'failed-op-no-effect', neutr).
+noun_sg(feasible, feasible, neutr).
+noun_pl(feasibles, feasible, neutr).
+noun_sg(fee, fee, neutr).
+noun_pl(fees, fee, neutr).
+noun_sg('fee-bounded', 'fee-bounded', neutr).
+noun_pl('fee-boundeds', 'fee-bounded', neutr).
+noun_sg('fee-conservation', 'fee-conservation', neutr).
+noun_pl('fee-conservations', 'fee-conservation', neutr).
+noun_sg('fee-monotone', 'fee-monotone', neutr).
+noun_pl('fee-monotones', 'fee-monotone', neutr).
+noun_sg('fee-ratio', 'fee-ratio', neutr).
+noun_pl('fee-ratios', 'fee-ratio', neutr).
+noun_sg('fee-ratio-effect', 'fee-ratio-effect', neutr).
+noun_pl('fee-ratio-effects', 'fee-ratio-effect', neutr).
+noun_sg('fee-ratio-pre', 'fee-ratio-pre', neutr).
+noun_pl('fee-ratio-pres', 'fee-ratio-pre', neutr).
+noun_sg('fee-zero-below-threshold', 'fee-zero-below-threshold', neutr).
+noun_pl('fee-zero-below-thresholds', 'fee-zero-below-threshold', neutr).
+tv_finsg(fields, field).
+tv_infpl(field, field).
+tv_pp(fielded, field).
+iv_finsg(fields, field).
+iv_infpl(field, field).
+noun_sg('finalizable-funded-pay', 'finalizable-funded-pay', neutr).
+noun_pl('finalizable-funded-pays', 'finalizable-funded-pay', neutr).
+noun_sg('finalizable-unique', 'finalizable-unique', neutr).
+noun_pl('finalizable-uniques', 'finalizable-unique', neutr).
+tv_finsg(finalizes, finalize).
+tv_infpl(finalize, finalize).
+tv_pp(finalized, finalize).
+noun_sg('finalized-outcome-only-redistributed', 'finalized-outcome-only-redistributed', neutr).
+noun_pl('finalized-outcome-only-redistributeds', 'finalized-outcome-only-redistributed', neutr).
+noun_sg('finalized-permanent', 'finalized-permanent', neutr).
+noun_pl('finalized-permanents', 'finalized-permanent', neutr).
+noun_sg('finalized-two-way', 'finalized-two-way', neutr).
+noun_pl('finalized-two-ways', 'finalized-two-way', neutr).
+noun_sg('finalized-with-apply', 'finalized-with-apply', neutr).
+noun_pl('finalized-with-applies', 'finalized-with-apply', neutr).
+noun_sg('finalized-with-stable', 'finalized-with-stable', neutr).
+noun_pl('finalized-with-stables', 'finalized-with-stable', neutr).
+tv_finsg(finds, find).
+tv_infpl(find, find).
+tv_pp(found, find).
+noun_sg(finding, finding, neutr).
+noun_pl(findings, finding, neutr).
+noun_sg('fixed-part', 'fixed-part', neutr).
+noun_pl('fixed-parts', 'fixed-part', neutr).
+noun_sg(for, for, neutr).
+noun_pl(fors, for, neutr).
+noun_sg(forall, forall, neutr).
+noun_pl(foralls, forall, neutr).
+tv_finsg(forces, force).
+tv_infpl(force, force).
+tv_pp(forced, force).
+noun_sg('force-move-conclude-keeps-outcome', 'force-move-conclude-keeps-outcome', neutr).
+noun_pl('force-move-conclude-keeps-outcomes', 'force-move-conclude-keeps-outcome', neutr).
+noun_sg('force-move-rules-support-window', 'force-move-rules-support-window', neutr).
+noun_pl('force-move-rules-support-windows', 'force-move-rules-support-window', neutr).
+noun_sg('force-move-setup', 'force-move-setup', neutr).
+noun_pl('force-move-setups', 'force-move-setup', neutr).
+noun_sg('force-move-supports-valid-run', 'force-move-supports-valid-run', neutr).
+noun_pl('force-move-supports-valid-runs', 'force-move-supports-valid-run', neutr).
+noun_sg(formed, formed, neutr).
+noun_pl(formeds, formed, neutr).
+tv_finsg(funds, fund).
+tv_infpl(fund, fund).
+tv_pp(funded, fund).
+noun_sg('funding-bound', 'funding-bound', neutr).
+noun_pl('funding-bounds', 'funding-bound', neutr).
+noun_sg('funding-decoupled-from-rule', 'funding-decoupled-from-rule', neutr).
+noun_pl('funding-decoupled-from-rules', 'funding-decoupled-from-rule', neutr).
+noun_sg('funding-inv', 'funding-inv', neutr).
+noun_pl('funding-invs', 'funding-inv', neutr).
+noun_sg('funding-point-universally-finalizable', 'funding-point-universally-finalizable', neutr).
+noun_pl('funding-point-universally-finalizables', 'funding-point-universally-finalizable', neutr).
+noun_sg('funding-sent', 'funding-sent', neutr).
+noun_pl('funding-sents', 'funding-sent', neutr).
+noun_sg('funding-step', 'funding-step', neutr).
+noun_pl('funding-steps', 'funding-step', neutr).
+noun_sg('g-con', 'g-con', neutr).
+noun_pl('g-cons', 'g-con', neutr).
+noun_sg('g-lwf', 'g-lwf', neutr).
+noun_pl('g-lwfs', 'g-lwf', neutr).
+noun_sg(genesis, genesis, neutr).
+noun_pl(genesises, genesis, neutr).
+noun_sg('genesis-tree', 'genesis-tree', neutr).
+noun_pl('genesis-trees', 'genesis-tree', neutr).
+noun_sg(genuine, genuine, neutr).
+noun_pl(genuines, genuine, neutr).
+tv_finsg(gets, get).
+tv_infpl(get, get).
+tv_pp(gotten, get).
+noun_sg('get-global-data', 'get-global-data', neutr).
+noun_pl('get-global-datas', 'get-global-data', neutr).
+noun_sg('get-of-forall-ne', 'get-of-forall-ne', neutr).
+noun_pl('get-of-forall-nes', 'get-of-forall-ne', neutr).
+noun_sg('get-payout', 'get-payout', neutr).
+noun_pl('get-payouts', 'get-payout', neutr).
+tv_finsg(gifts, gift).
+tv_infpl(gift, gift).
+tv_pp(gifted, gift).
+noun_sg('global-data', 'global-data', neutr).
+noun_pl('global-datas', 'global-data', neutr).
+noun_sg(goal, goal, neutr).
+noun_pl(goals, goal, neutr).
+noun_sg('goal-copy-consts', 'goal-copy-consts', neutr).
+noun_pl('goal-copy-constses', 'goal-copy-consts', neutr).
+tv_finsg(groups, group).
+tv_infpl(group, group).
+tv_pp(grouped, group).
+iv_finsg(groups, group).
+iv_infpl(group, group).
+tv_finsg(guarantees, guarantee).
+tv_infpl(guarantee, guarantee).
+tv_pp(guaranteed, guarantee).
+iv_finsg(guarantees, guarantee).
+iv_infpl(guarantee, guarantee).
+noun_sg('guarantee-held', 'guarantee-held', neutr).
+noun_pl('guarantee-helds', 'guarantee-held', neutr).
+tv_finsg(handles, handle).
+tv_infpl(handle, handle).
+tv_pp(handled, handle).
+tv_finsg(hashes, hash).
+tv_infpl(hash, hash).
+tv_pp(hashed, hash).
+noun_sg('hash-bound-params-inj', 'hash-bound-params-inj', neutr).
+noun_pl('hash-bound-params-injs', 'hash-bound-params-inj', neutr).
+noun_sg('hash-fn', 'hash-fn', neutr).
+noun_pl('hash-fns', 'hash-fn', neutr).
+tv_finsg(has, have).
+tv_infpl(have, have).
+tv_pp(had, have).
+noun_sg('held-changes-only-by-deposit-payout', 'held-changes-only-by-deposit-payout', neutr).
+noun_pl('held-changes-only-by-deposit-payouts', 'held-changes-only-by-deposit-payout', neutr).
+noun_sg('held-eq-channel-balance', 'held-eq-channel-balance', neutr).
+noun_pl('held-eq-channel-balances', 'held-eq-channel-balance', neutr).
+noun_sg('held-falls-only-by-payout', 'held-falls-only-by-payout', neutr).
+noun_pl('held-falls-only-by-payouts', 'held-falls-only-by-payout', neutr).
+noun_sg(hit, hit, neutr).
+noun_pl(hits, hit, neutr).
+tv_finsg(holds, hold).
+tv_infpl(hold, hold).
+tv_pp(held, hold).
+iv_finsg(holds, hold).
+iv_infpl(hold, hold).
+noun_sg('holds-of-mem-received', 'holds-of-mem-received', neutr).
+noun_pl('holds-of-mem-receiveds', 'holds-of-mem-received', neutr).
+noun_sg(honest, honest, neutr).
+noun_pl(honests, honest, neutr).
+noun_sg('honest-move', 'honest-move', neutr).
+noun_pl('honest-moves', 'honest-move', neutr).
+noun_sg('honest-send', 'honest-send', neutr).
+noun_pl('honest-sends', 'honest-send', neutr).
+noun_sg('honest-signature', 'honest-signature', neutr).
+noun_pl('honest-signatures', 'honest-signature', neutr).
+noun_sg(if, if, neutr).
+noun_pl(ifs, if, neutr).
+noun_sg(in, in, neutr).
+noun_pl(ins, in, neutr).
+tv_finsg(inserts, insert).
+tv_infpl(insert, insert).
+tv_pp(inserted, insert).
+noun_sg(intermediary, intermediary, neutr).
+noun_pl(intermediaries, intermediary, neutr).
+noun_sg('intermediary-inv', 'intermediary-inv', neutr).
+noun_pl('intermediary-invs', 'intermediary-inv', neutr).
+noun_sg('intermediary-ready', 'intermediary-ready', neutr).
+noun_pl('intermediary-readies', 'intermediary-ready', neutr).
+noun_sg(inv, inv, neutr).
+noun_pl(invs, inv, neutr).
+noun_sg(invariant, invariant, neutr).
+noun_pl(invariants, invariant, neutr).
+noun_sg('is-open-iff', 'is-open-iff', neutr).
+noun_pl('is-open-iffs', 'is-open-iff', neutr).
+noun_sg(item, item, neutr).
+noun_pl(items, item, neutr).
+tv_finsg(joints, joint).
+tv_infpl(joint, joint).
+tv_pp(jointed, joint).
+noun_sg('kernel-config', 'kernel-config', neutr).
+noun_pl('kernel-configs', 'kernel-config', neutr).
+tv_finsg(keys, key).
+tv_infpl(key, key).
+tv_pp(keyed, key).
+noun_sg(key, key, neutr).
+noun_pl(keys, key, neutr).
+tv_finsg(lands, land).
+tv_infpl(land, land).
+tv_pp(landed, land).
+iv_finsg(lands, land).
+iv_infpl(land, land).
+noun_sg('late-observer-can-checkpoint', 'late-observer-can-checkpoint', neutr).
+noun_pl('late-observer-can-checkpoints', 'late-observer-can-checkpoint', neutr).
+noun_sg('latest-ledger', 'latest-ledger', neutr).
+noun_pl('latest-ledgers', 'latest-ledger', neutr).
+noun_sg('latest-round-keeps-status', 'latest-round-keeps-status', neutr).
+noun_pl('latest-round-keeps-statuses', 'latest-round-keeps-status', neutr).
+noun_sg('latest-round-keeps-status-nil', 'latest-round-keeps-status-nil', neutr).
+noun_pl('latest-round-keeps-status-nils', 'latest-round-keeps-status-nil', neutr).
+noun_sg('latest-state-finalizable', 'latest-state-finalizable', neutr).
+noun_pl('latest-state-finalizables', 'latest-state-finalizable', neutr).
+tv_finsg(layers, layer).
+tv_infpl(layer, layer).
+tv_pp(layered, layer).
+noun_sg('layer-discipline', 'layer-discipline', neutr).
+noun_pl('layer-disciplines', 'layer-discipline', neutr).
+noun_sg(leaf, leaf, neutr).
+noun_pl(leaves, leaf, neutr).
+noun_sg('leaf-has-merkle-witness', 'leaf-has-merkle-witness', neutr).
+noun_pl('leaf-has-merkle-witnesses', 'leaf-has-merkle-witness', neutr).
+noun_sg('leaf-live-or-spent', 'leaf-live-or-spent', neutr).
+noun_pl('leaf-live-or-spents', 'leaf-live-or-spent', neutr).
+noun_sg('leaf-stable', 'leaf-stable', neutr).
+noun_pl('leaf-stables', 'leaf-stable', neutr).
+tv_finsg(leaves, leave).
+tv_infpl(leave, leave).
+tv_pp(left, leave).
+iv_finsg(leaves, leave).
+iv_infpl(leave, leave).
+noun_sg('ledger-channel', 'ledger-channel', neutr).
+noun_pl('ledger-channels', 'ledger-channel', neutr).
+noun_sg('ledger-cleared', 'ledger-cleared', neutr).
+noun_pl('ledger-cleareds', 'ledger-cleared', neutr).
+noun_sg('ledger-held-inv', 'ledger-held-inv', neutr).
+noun_pl('ledger-held-invs', 'ledger-held-inv', neutr).
+noun_sg('ledger-partial-withdrawal', 'ledger-partial-withdrawal', neutr).
+noun_pl('ledger-partial-withdrawals', 'ledger-partial-withdrawal', neutr).
+noun_sg('ledger-topup-deposit-fund', 'ledger-topup-deposit-fund', neutr).
+noun_pl('ledger-topup-deposit-funds', 'ledger-topup-deposit-fund', neutr).
+noun_sg('ledger-topup-reorder-safe', 'ledger-topup-reorder-safe', neutr).
+noun_pl('ledger-topup-reorder-safes', 'ledger-topup-reorder-safe', neutr).
+noun_sg('ledger-with-sub', 'ledger-with-sub', neutr).
+noun_pl('ledger-with-subs', 'ledger-with-sub', neutr).
+tv_finsg(lists, list).
+tv_infpl(list, list).
+tv_pp(listed, list).
+noun_sg('list-sum-lt-p', 'list-sum-lt-p', neutr).
+noun_pl('list-sum-lt-ps', 'list-sum-lt-p', neutr).
+tv_finsg(lives, live).
+tv_infpl(live, live).
+tv_pp(lived, live).
+iv_finsg(lives, live).
+iv_infpl(live, live).
+noun_sg('live-leaf-match', 'live-leaf-match', neutr).
+noun_pl('live-leaf-matches', 'live-leaf-match', neutr).
+noun_sg('live-note-unspent', 'live-note-unspent', neutr).
+noun_pl('live-note-unspents', 'live-note-unspent', neutr).
+noun_sg('live-positions-distinct-nullifier', 'live-positions-distinct-nullifier', neutr).
+noun_pl('live-positions-distinct-nullifiers', 'live-positions-distinct-nullifier', neutr).
+noun_sg('live-values-spendable', 'live-values-spendable', neutr).
+noun_pl('live-values-spendables', 'live-values-spendable', neutr).
+noun_sg('locked-share', 'locked-share', neutr).
+noun_pl('locked-shares', 'locked-share', neutr).
+noun_sg('locked-shares-set-at-first-deposit', 'locked-shares-set-at-first-deposit', neutr).
+noun_pl('locked-shares-set-at-first-deposits', 'locked-shares-set-at-first-deposit', neutr).
+noun_sg('locked-shares-supply-invariant', 'locked-shares-supply-invariant', neutr).
+noun_pl('locked-shares-supply-invariants', 'locked-shares-supply-invariant', neutr).
+tv_finsg(looses, loose).
+tv_infpl(loose, loose).
+tv_pp(loosed, loose).
+noun_sg('loose-hypothesis', 'loose-hypothesis', neutr).
+noun_pl('loose-hypotheses', 'loose-hypothesis', neutr).
+noun_sg(machine, machine, neutr).
+noun_pl(machines, machine, neutr).
+tv_finsg(marks, mark).
+tv_infpl(mark, mark).
+tv_pp(marked, mark).
+noun_sg('marker-digit', 'marker-digit', neutr).
+noun_pl('marker-digits', 'marker-digit', neutr).
+tv_finsg(masters, master).
+tv_infpl(master, master).
+tv_pp(mastered, master).
+tv_finsg(matches, match).
+tv_infpl(match, match).
+tv_pp(matched, match).
+iv_finsg(matches, match).
+iv_infpl(match, match).
+noun_sg(match, match, neutr).
+noun_pl(matches, match, neutr).
+noun_sg('max-fee-percent', 'max-fee-percent', neutr).
+noun_pl('max-fee-percents', 'max-fee-percent', neutr).
+tv_finsg(mentions, mention).
+tv_infpl(mention, mention).
+tv_pp(mentioned, mention).
+noun_sg('merkle-proof', 'merkle-proof', neutr).
+noun_pl('merkle-proofs', 'merkle-proof', neutr).
+noun_sg('merkle-root-inj-leaf', 'merkle-root-inj-leaf', neutr).
+noun_pl('merkle-root-inj-leafs', 'merkle-root-inj-leaf', neutr).
+noun_sg(mode, mode, neutr).
+noun_pl(mode, mode, neutr).
+noun_sg('mode-of-absent', 'mode-of-absent', neutr).
+noun_pl('mode-of-absents', 'mode-of-absent', neutr).
+noun_sg(move, move, neutr).
+noun_pl(moves, move, neutr).
+noun_sg('move-rule', 'move-rule', neutr).
+noun_pl('move-rules', 'move-rule', neutr).
+noun_sg('move-to', 'move-to', neutr).
+noun_pl('move-tos', 'move-to', neutr).
+noun_sg('mover-cyclic', 'mover-cyclic', neutr).
+noun_pl('mover-cyclics', 'mover-cyclic', neutr).
+noun_sg('mover-determined-by-turn', 'mover-determined-by-turn', neutr).
+noun_pl('mover-determined-by-turns', 'mover-determined-by-turn', neutr).
+noun_sg('n-cf', 'n-cf', neutr).
+noun_pl('n-cfs', 'n-cf', neutr).
+noun_sg('n-fp', 'n-fp', neutr).
+noun_pl('n-fps', 'n-fp', neutr).
+noun_sg('n-fu', 'n-fu', neutr).
+noun_pl('n-fus', 'n-fu', neutr).
+noun_sg('n-pwf', 'n-pwf', neutr).
+noun_pl('n-pwfs', 'n-pwf', neutr).
+noun_sg('name-of', 'name-of', neutr).
+noun_pl('name-ofs', 'name-of', neutr).
+tv_finsg(needs, need).
+tv_infpl(need, need).
+tv_pp(needed, need).
+tv_finsg(nets, net).
+tv_infpl(net, net).
+tv_pp(netted, net).
+noun_sg('net-b', 'net-b', neutr).
+noun_pl('net-bs', 'net-b', neutr).
+noun_sg('net-e', 'net-e', neutr).
+noun_pl('net-es', 'net-e', neutr).
+noun_sg('net-f', 'net-f', neutr).
+noun_pl('net-fs', 'net-f', neutr).
+noun_sg('net-o', 'net-o', neutr).
+noun_pl('net-os', 'net-o', neutr).
+noun_sg('net-v', 'net-v', neutr).
+noun_pl('net-vs', 'net-v', neutr).
+noun_sg(network, network, neutr).
+noun_pl(networks, network, neutr).
+noun_sg('network-received-voucher-signer', 'network-received-voucher-signer', neutr).
+noun_pl('network-received-voucher-signers', 'network-received-voucher-signer', neutr).
+noun_sg('network-state', 'network-state', neutr).
+noun_pl('network-states', 'network-state', neutr).
+noun_sg('network-views-delivered', 'network-views-delivered', neutr).
+noun_pl('network-views-delivereds', 'network-views-delivered', neutr).
+noun_sg('network-views-participant-reachable', 'network-views-participant-reachable', neutr).
+noun_pl('network-views-participant-reachables', 'network-views-participant-reachable', neutr).
+noun_sg('new-note', 'new-note', neutr).
+noun_pl('new-notes', 'new-note', neutr).
+noun_sg('nitro-base-ops', 'nitro-base-ops', neutr).
+noun_pl('nitro-base-opses', 'nitro-base-ops', neutr).
+noun_sg('no-wraparound-minting', 'no-wraparound-minting', neutr).
+noun_pl('no-wraparound-mintings', 'no-wraparound-minting', neutr).
+noun_sg(node, node, neutr).
+noun_pl(nodes, node, neutr).
+noun_sg(nodup, nodup, neutr).
+noun_pl(nodups, nodup, neutr).
+tv_finsg(normalizes, normalize).
+tv_infpl(normalize, normalize).
+tv_pp(normalized, normalize).
+iv_finsg(normalizes, normalize).
+iv_infpl(normalize, normalize).
+tv_finsg(notes, note).
+tv_infpl(note, note).
+tv_pp(noted, note).
+noun_sg('note-owned', 'note-owned', neutr).
+noun_pl('note-owneds', 'note-owned', neutr).
+noun_sg('nullifier-set', 'nullifier-set', neutr).
+noun_pl('nullifier-sets', 'nullifier-set', neutr).
+noun_sg('num-record', 'num-record', neutr).
+noun_pl('num-records', 'num-record', neutr).
+noun_sg(obligation, obligation, neutr).
+noun_pl(obligations, obligation, neutr).
+noun_sg(obtain, obtain, neutr).
+noun_pl(obtains, obtain, neutr).
+noun_sg('obtain-in', 'obtain-in', neutr).
+noun_pl('obtain-ins', 'obtain-in', neutr).
+noun_sg(of, of, neutr).
+noun_pl(ofs, of, neutr).
+noun_sg('om-b', 'om-b', neutr).
+noun_pl('om-bs', 'om-b', neutr).
+noun_sg(omega, omega, neutr).
+noun_pl(omegas, omega, neutr).
+noun_sg('omega-context', 'omega-context', neutr).
+noun_pl('omega-contexts', 'omega-context', neutr).
+noun_sg(only, only, neutr).
+noun_pl(onlies, only, neutr).
+tv_finsg(opens, open).
+tv_infpl(open, open).
+tv_pp(opened, open).
+iv_finsg(opens, open).
+iv_infpl(open, open).
+noun_sg('ordered-f-var', 'ordered-f-var', neutr).
+noun_pl('ordered-f-vars', 'ordered-f-var', neutr).
+noun_sg('other-step', 'other-step', neutr).
+noun_pl('other-steps', 'other-step', neutr).
+noun_sg('out-total', 'out-total', neutr).
+noun_pl('out-totals', 'out-total', neutr).
+noun_sg(outcome, outcome, neutr).
+noun_pl(outcomes, outcome, neutr).
+noun_sg('outcome-change', 'outcome-change', neutr).
+noun_pl('outcome-changes', 'outcome-change', neutr).
+noun_sg('output-record', 'output-record', neutr).
+noun_pl('output-records', 'output-record', neutr).
+tv_finsg(owes, owe).
+tv_infpl(owe, owe).
+tv_pp(owed, owe).
+noun_sg(owed, owed, neutr).
+noun_pl(oweds, owed, neutr).
+tv_finsg(owns, own).
+tv_infpl(own, own).
+tv_pp(owned, own).
+noun_sg('owned-constrained', 'owned-constrained', neutr).
+noun_pl('owned-constraineds', 'owned-constrained', neutr).
+noun_sg('owned-effect', 'owned-effect', neutr).
+noun_pl('owned-effects', 'owned-effect', neutr).
+noun_sg('owned-merge-can-happen', 'owned-merge-can-happen', neutr).
+noun_pl('owned-merge-can-happens', 'owned-merge-can-happen', neutr).
+noun_sg('owned-no-double-spend', 'owned-no-double-spend', neutr).
+noun_pl('owned-no-double-spends', 'owned-no-double-spend', neutr).
+noun_sg('owned-opening', 'owned-opening', neutr).
+noun_pl('owned-openings', 'owned-opening', neutr).
+noun_sg('owned-owner-binding', 'owned-owner-binding', neutr).
+noun_pl('owned-owner-bindings', 'owned-owner-binding', neutr).
+noun_sg('owned-pre', 'owned-pre', neutr).
+noun_pl('owned-pres', 'owned-pre', neutr).
+noun_sg('owned-proof-completeness', 'owned-proof-completeness', neutr).
+noun_pl('owned-proof-completenesses', 'owned-proof-completeness', neutr).
+noun_sg('owned-proof-soundness', 'owned-proof-soundness', neutr).
+noun_pl('owned-proof-soundnesses', 'owned-proof-soundness', neutr).
+noun_sg('owned-spend-can-happen', 'owned-spend-can-happen', neutr).
+noun_pl('owned-spend-can-happens', 'owned-spend-can-happen', neutr).
+noun_sg('owned-spend-witness-exists', 'owned-spend-witness-exists', neutr).
+noun_pl('owned-spend-witness-existses', 'owned-spend-witness-exists', neutr).
+noun_sg('owned-transact-can-happen', 'owned-transact-can-happen', neutr).
+noun_pl('owned-transact-can-happens', 'owned-transact-can-happen', neutr).
+noun_sg('owner-a', 'owner-a', neutr).
+noun_pl('owner-as', 'owner-a', neutr).
+noun_sg('owner-addr', 'owner-addr', neutr).
+noun_pl('owner-addrs', 'owner-addr', neutr).
+noun_sg('paid-out-monotone', 'paid-out-monotone', neutr).
+noun_pl('paid-out-monotones', 'paid-out-monotone', neutr).
+noun_sg('paid-to-eq-min', 'paid-to-eq-min', neutr).
+noun_pl('paid-to-eq-mins', 'paid-to-eq-min', neutr).
+noun_sg('paid-to-first-entry-only', 'paid-to-first-entry-only', neutr).
+noun_pl('paid-to-first-entry-onlies', 'paid-to-first-entry-only', neutr).
+iv_finsg(pairs, pair).
+iv_infpl(pair, pair).
+noun_sg(participant, participant, neutr).
+noun_pl(participants, participant, neutr).
+noun_sg('participant-can-prevent-cycle', 'participant-can-prevent-cycle', neutr).
+noun_pl('participant-can-prevent-cycles', 'participant-can-prevent-cycle', neutr).
+noun_sg('participant-received-unforged', 'participant-received-unforged', neutr).
+noun_pl('participant-received-unforgeds', 'participant-received-unforged', neutr).
+tv_finsg(pays, pay).
+tv_infpl(pay, pay).
+tv_pp(paid, pay).
+iv_finsg(pays, pay).
+iv_infpl(pay, pay).
+noun_sg('payment-rule', 'payment-rule', neutr).
+noun_pl('payment-rules', 'payment-rule', neutr).
+noun_sg(payout, payout, neutr).
+noun_pl(payouts, payout, neutr).
+noun_sg('payout-bounded', 'payout-bounded', neutr).
+noun_pl('payout-boundeds', 'payout-bounded', neutr).
+noun_sg('payout-earlier-paid-in-full', 'payout-earlier-paid-in-full', neutr).
+noun_pl('payout-earlier-paid-in-fulls', 'payout-earlier-paid-in-full', neutr).
+noun_sg('payout-get-elem', 'payout-get-elem', neutr).
+noun_pl('payout-get-elems', 'payout-get-elem', neutr).
+noun_sg('payout-preserves-value', 'payout-preserves-value', neutr).
+noun_pl('payout-preserves-values', 'payout-preserves-value', neutr).
+noun_sg('payout-priority-formula', 'payout-priority-formula', neutr).
+noun_pl('payout-priority-formulas', 'payout-priority-formula', neutr).
+noun_sg('payout-values-delta-step', 'payout-values-delta-step', neutr).
+noun_pl('payout-values-delta-steps', 'payout-values-delta-step', neutr).
+noun_sg('peel-two', 'peel-two', neutr).
+noun_pl('peel-twos', 'peel-two', neutr).
+noun_sg(phase, phase, neutr).
+noun_pl(phases, phase, neutr).
+tv_finsg(pools, pool).
+tv_infpl(pool, pool).
+tv_pp(pooled, pool).
+iv_finsg(pools, pool).
+iv_infpl(pool, pool).
+noun_sg('pool-base-ops', 'pool-base-ops', neutr).
+noun_pl('pool-base-opses', 'pool-base-ops', neutr).
+noun_sg('pool-no-double-spend', 'pool-no-double-spend', neutr).
+noun_pl('pool-no-double-spends', 'pool-no-double-spend', neutr).
+noun_sg('pool-preimage-of-consistent', 'pool-preimage-of-consistent', neutr).
+noun_pl('pool-preimage-of-consistents', 'pool-preimage-of-consistent', neutr).
+noun_sg('pool-state', 'pool-state', neutr).
+noun_pl('pool-states', 'pool-state', neutr).
+noun_sg(pre, pre, neutr).
+noun_pl(pres, pre, neutr).
+tv_finsg(precedes, precede).
+tv_infpl(precede, precede).
+tv_pp(preceded, precede).
+noun_sg(prefund, prefund, neutr).
+noun_pl(prefunds, prefund, neutr).
+noun_sg('preimage-of-consistent', 'preimage-of-consistent', neutr).
+noun_pl('preimage-of-consistents', 'preimage-of-consistent', neutr).
+noun_sg('preimage-registry', 'preimage-registry', neutr).
+noun_pl('preimage-registries', 'preimage-registry', neutr).
+noun_sg(preimages, preimages, neutr).
+noun_pl(preimageses, preimages, neutr).
+tv_finsg(premises, premise).
+tv_infpl(premise, premise).
+tv_pp(premised, premise).
+noun_sg(premise, premise, neutr).
+noun_pl(premises, premise, neutr).
+noun_sg('premise-variant', 'premise-variant', neutr).
+noun_pl('premise-variants', 'premise-variant', neutr).
+tv_finsg(prevents, prevent).
+tv_infpl(prevent, prevent).
+tv_pp(prevented, prevent).
+tv_finsg(proofs, proof).
+tv_infpl(proof, proof).
+tv_pp(proofed, proof).
+noun_sg(proof, proof, neutr).
+noun_pl(proofs, proof, neutr).
+noun_sg('public-key', 'public-key', neutr).
+noun_pl('public-keys', 'public-key', neutr).
+noun_sg(pwlf, pwlf, neutr).
+noun_pl(pwlfs, pwlf, neutr).
+tv_finsg(ranges, range).
+tv_infpl(range, range).
+tv_pp(ranged, range).
+iv_finsg(ranges, range).
+iv_infpl(range, range).
+noun_sg(rank, rank, neutr).
+noun_pl(ranks, rank, neutr).
+noun_sg('rank-bound', 'rank-bound', neutr).
+noun_pl('rank-bounds', 'rank-bound', neutr).
+noun_sg(reach, reach, neutr).
+noun_pl(reaches, reach, neutr).
+noun_sg('reach-iffs', 'reach-iffs', neutr).
+noun_pl('reach-iffses', 'reach-iffs', neutr).
+noun_sg('reach-predicate', 'reach-predicate', neutr).
+noun_pl('reach-predicates', 'reach-predicate', neutr).
+noun_sg('reach-with', 'reach-with', neutr).
+noun_pl('reach-withs', 'reach-with', neutr).
+noun_sg(reachable, reachable, neutr).
+noun_pl(reachables, reachable, neutr).
+noun_sg('reachable-from', 'reachable-from', neutr).
+noun_pl('reachable-froms', 'reachable-from', neutr).
+noun_sg(reaction, reaction, neutr).
+noun_pl(reactions, reaction, neutr).
+noun_sg(realizes, realizes, neutr).
+noun_pl(realizeses, realizes, neutr).
+noun_sg('rechallenge-equal-turn-fails', 'rechallenge-equal-turn-fails', neutr).
+noun_pl('rechallenge-equal-turn-failses', 'rechallenge-equal-turn-fails', neutr).
+tv_finsg(reclaims, reclaim).
+tv_infpl(reclaim, reclaim).
+tv_pp(reclaimed, reclaim).
+noun_sg('reclaim-can-happen', 'reclaim-can-happen', neutr).
+noun_pl('reclaim-can-happens', 'reclaim-can-happen', neutr).
+noun_sg('reclaim-effect', 'reclaim-effect', neutr).
+noun_pl('reclaim-effects', 'reclaim-effect', neutr).
+noun_sg('reclaim-fails-without-entry', 'reclaim-fails-without-entry', neutr).
+noun_pl('reclaim-fails-without-entries', 'reclaim-fails-without-entry', neutr).
+noun_sg('reclaim-requires', 'reclaim-requires', neutr).
+noun_pl('reclaim-requireses', 'reclaim-requires', neutr).
+noun_sg('reclaim-source', 'reclaim-source', neutr).
+noun_pl('reclaim-sources', 'reclaim-source', neutr).
+tv_finsg(records, record).
+tv_infpl(record, record).
+tv_pp(recorded, record).
+iv_finsg(records, record).
+iv_infpl(record, record).
+noun_sg(record, record, neutr).
+noun_pl(records, record, neutr).
+noun_sg('records-valid', 'records-valid', neutr).
+noun_pl('records-valids', 'records-valid', neutr).
+tv_finsg(redistributes, redistribute).
+tv_infpl(redistribute, redistribute).
+tv_pp(redistributed, redistribute).
+noun_sg('redistribute-step', 'redistribute-step', neutr).
+noun_pl('redistribute-steps', 'redistribute-step', neutr).
+noun_sg('redistribution-conserves-total', 'redistribution-conserves-total', neutr).
+noun_pl('redistribution-conserves-totals', 'redistribution-conserves-total', neutr).
+noun_sg('redistribution-ignores-caller', 'redistribution-ignores-caller', neutr).
+noun_pl('redistribution-ignores-callers', 'redistribution-ignores-caller', neutr).
+tv_finsg(reduces, reduce).
+tv_infpl(reduce, reduce).
+tv_pp(reduced, reduce).
+iv_finsg(reduces, reduce).
+iv_infpl(reduce, reduce).
+noun_sg('reduce-owed-owed', 'reduce-owed-owed', neutr).
+noun_pl('reduce-owed-oweds', 'reduce-owed-owed', neutr).
+noun_sg('refs-m', 'refs-m', neutr).
+noun_pl('refs-ms', 'refs-m', neutr).
+noun_sg('reject-all', 'reject-all', neutr).
+noun_pl('reject-alls', 'reject-all', neutr).
+tv_finsg(removes, remove).
+tv_infpl(remove, remove).
+tv_pp(removed, remove).
+tv_finsg(repeats, repeat).
+tv_infpl(repeat, repeat).
+tv_pp(repeated, repeat).
+iv_finsg(repeats, repeat).
+iv_infpl(repeat, repeat).
+noun_sg('repeated-premise', 'repeated-premise', neutr).
+noun_pl('repeated-premises', 'repeated-premise', neutr).
+tv_finsg(requires, require).
+tv_infpl(require, require).
+tv_pp(required, require).
+tv_finsg(rests, rest).
+tv_infpl(rest, rest).
+tv_pp(rested, rest).
+iv_finsg(rests, rest).
+iv_infpl(rest, rest).
+tv_finsg(roots, root).
+tv_infpl(root, root).
+tv_pp(rooted, root).
+iv_finsg(roots, root).
+iv_infpl(root, root).
+noun_sg('roots-of-prefix', 'roots-of-prefix', neutr).
+noun_pl('roots-of-prefixes', 'roots-of-prefix', neutr).
+tv_finsg(rounds, round).
+tv_infpl(round, round).
+tv_pp(rounded, round).
+iv_finsg(rounds, round).
+iv_infpl(round, round).
+noun_sg('round-seq', 'round-seq', neutr).
+noun_pl('round-seqs', 'round-seq', neutr).
+noun_sg('round-trip-loss-le', 'round-trip-loss-le', neutr).
+noun_pl('round-trip-loss-les', 'round-trip-loss-le', neutr).
+noun_sg(route, route, neutr).
+noun_pl(routes, route, neutr).
+tv_finsg(rules, rule).
+tv_infpl(rule, rule).
+tv_pp(ruled, rule).
+iv_finsg(rules, rule).
+iv_infpl(rule, rule).
+noun_sg(rule, rule, neutr).
+noun_pl(rules, rule, neutr).
+tv_finsg(runs, run).
+tv_infpl(run, run).
+tv_pp(run, run).
+iv_finsg(runs, run).
+iv_infpl(run, run).
+noun_sg(run, run, neutr).
+noun_pl(runs, run, neutr).
+noun_sg('s-ch', 's-ch', neutr).
+noun_pl('s-ches', 's-ch', neutr).
+noun_sg('s-con', 's-con', neutr).
+noun_pl('s-cons', 's-con', neutr).
+noun_sg('s-dep', 's-dep', neutr).
+noun_pl('s-deps', 's-dep', neutr).
+noun_sg('s-rc', 's-rc', neutr).
+noun_pl('s-rcs', 's-rc', neutr).
+noun_sg(safe, safe, neutr).
+noun_pl(safes, safe, neutr).
+noun_sg('satp-candidate', 'satp-candidate', neutr).
+noun_pl('satp-candidates', 'satp-candidate', neutr).
+noun_sg('satp-challenged', 'satp-challenged', neutr).
+noun_pl('satp-challengeds', 'satp-challenged', neutr).
+noun_sg('satp-end', 'satp-end', neutr).
+noun_pl('satp-ends', 'satp-end', neutr).
+noun_sg('satp-end-user-recovers', 'satp-end-user-recovers', neutr).
+noun_pl('satp-end-user-recoverses', 'satp-end-user-recovers', neutr).
+noun_sg('satp-outcome-change-keeps-total', 'satp-outcome-change-keeps-total', neutr).
+noun_pl('satp-outcome-change-keeps-totals', 'satp-outcome-change-keeps-total', neutr).
+noun_sg('satp-peers-can-finalize', 'satp-peers-can-finalize', neutr).
+noun_pl('satp-peers-can-finalizes', 'satp-peers-can-finalize', neutr).
+noun_sg('satp-reclaim-credits-intermediary', 'satp-reclaim-credits-intermediary', neutr).
+noun_pl('satp-reclaim-credits-intermediaries', 'satp-reclaim-credits-intermediary', neutr).
+noun_sg('satp-setup', 'satp-setup', neutr).
+noun_pl('satp-setups', 'satp-setup', neutr).
+noun_sg('satp-valid-start-by-all', 'satp-valid-start-by-all', neutr).
+noun_pl('satp-valid-start-by-alls', 'satp-valid-start-by-all', neutr).
+noun_sg('satp-virtual', 'satp-virtual', neutr).
+noun_pl('satp-virtuals', 'satp-virtual', neutr).
+noun_sg('satp-virtual-rule', 'satp-virtual-rule', neutr).
+noun_pl('satp-virtual-rules', 'satp-virtual-rule', neutr).
+tv_finsg(sends, send).
+tv_infpl(send, send).
+tv_pp(sent, send).
+tv_finsg(sets, set).
+tv_infpl(set, set).
+tv_pp(set, set).
+iv_finsg(sets, set).
+iv_infpl(set, set).
+noun_sg('set-fee-ratio-can-happen', 'set-fee-ratio-can-happen', neutr).
+noun_pl('set-fee-ratio-can-happens', 'set-fee-ratio-can-happen', neutr).
+tv_finsg(shares, share).
+tv_infpl(share, share).
+tv_pp(shared, share).
+iv_finsg(shares, share).
+iv_infpl(share, share).
+noun_sg(share, share, neutr).
+noun_pl(shares, share, neutr).
+tv_finsg(shields, shield).
+tv_infpl(shield, shield).
+tv_pp(shielded, shield).
+noun_sg('shield-base-po', 'shield-base-po', neutr).
+noun_pl('shield-base-pos', 'shield-base-po', neutr).
+noun_sg('shield-can-happen', 'shield-can-happen', neutr).
+noun_pl('shield-can-happens', 'shield-can-happen', neutr).
+noun_sg('shield-creates-exactly', 'shield-creates-exactly', neutr).
+noun_pl('shield-creates-exactlies', 'shield-creates-exactly', neutr).
+tv_finsg(signs, sign).
+tv_infpl(sign, sign).
+tv_pp(signed, sign).
+iv_finsg(signs, sign).
+iv_infpl(sign, sign).
+noun_sg('signed-state', 'signed-state', neutr).
+noun_pl('signed-states', 'signed-state', neutr).
+noun_sg('signed-step', 'signed-step', neutr).
+noun_pl('signed-steps', 'signed-step', neutr).
+tv_finsg(skips, skip).
+tv_infpl(skip, skip).
+tv_pp(skipped, skip).
+iv_finsg(skips, skip).
+iv_infpl(skip, skip).
+noun_sg(slot, slot, neutr).
+noun_pl(slots, slot, neutr).
+noun_sg('sm-b', 'sm-b', neutr).
+noun_pl('sm-bs', 'sm-b', neutr).
+noun_sg(source, source, neutr).
+noun_pl(sources, source, neutr).
+noun_sg('sp-b', 'sp-b', neutr).
+noun_pl('sp-bs', 'sp-b', neutr).
+tv_finsg(spends, spend).
+tv_infpl(spend, spend).
+tv_pp(spent, spend).
+noun_sg('spend-bound-to-adapt', 'spend-bound-to-adapt', neutr).
+noun_pl('spend-bound-to-adapts', 'spend-bound-to-adapt', neutr).
+noun_sg('spend-live-exact', 'spend-live-exact', neutr).
+noun_pl('spend-live-exacts', 'spend-live-exact', neutr).
+noun_sg('spend-not-blocked', 'spend-not-blocked', neutr).
+noun_pl('spend-not-blockeds', 'spend-not-blocked', neutr).
+noun_sg('spend-shape', 'spend-shape', neutr).
+noun_pl('spend-shapes', 'spend-shape', neutr).
+noun_sg(spent, spent, neutr).
+noun_pl(spents, spent, neutr).
+noun_sg('spent-invariant', 'spent-invariant', neutr).
+noun_pl('spent-invariants', 'spent-invariant', neutr).
+noun_sg('spent-monotone', 'spent-monotone', neutr).
+noun_pl('spent-monotones', 'spent-monotone', neutr).
+noun_sg('spent-position', 'spent-position', neutr).
+noun_pl('spent-positions', 'spent-position', neutr).
+tv_finsg(splits, split).
+tv_infpl(split, split).
+tv_pp(split, split).
+iv_finsg(splits, split).
+iv_infpl(split, split).
+noun_sg('ss-ch', 'ss-ch', neutr).
+noun_pl('ss-ches', 'ss-ch', neutr).
+noun_sg('ss-f', 'ss-f', neutr).
+noun_pl('ss-fs', 'ss-f', neutr).
+noun_sg('ss-o', 'ss-o', neutr).
+noun_pl('ss-os', 'ss-o', neutr).
+noun_sg('ss-p', 'ss-p', neutr).
+noun_pl('ss-ps', 'ss-p', neutr).
+noun_sg('ss-re', 'ss-re', neutr).
+noun_pl('ss-res', 'ss-re', neutr).
+noun_sg('ss-s', 'ss-s', neutr).
+noun_pl('ss-ses', 'ss-s', neutr).
+noun_sg('st-ch', 'st-ch', neutr).
+noun_pl('st-ches', 'st-ch', neutr).
+noun_sg('st-f', 'st-f', neutr).
+noun_pl('st-fs', 'st-f', neutr).
+noun_sg('st-lwf', 'st-lwf', neutr).
+noun_pl('st-lwfs', 'st-lwf', neutr).
+noun_sg('st-o', 'st-o', neutr).
+noun_pl('st-os', 'st-o', neutr).
+noun_sg('st-p', 'st-p', neutr).
+noun_pl('st-ps', 'st-p', neutr).
+noun_sg('st-pwlf', 'st-pwlf', neutr).
+noun_pl('st-pwlfs', 'st-pwlf', neutr).
+noun_sg('st-re', 'st-re', neutr).
+noun_pl('st-res', 'st-re', neutr).
+noun_sg('st-s', 'st-s', neutr).
+noun_pl('st-ses', 'st-s', neutr).
+noun_sg('st-v', 'st-v', neutr).
+noun_pl('st-vs', 'st-v', neutr).
+noun_sg(start, start, neutr).
+noun_pl(starts, start, neutr).
+tv_finsg(states, state).
+tv_infpl(state, state).
+tv_pp(stated, state).
+noun_sg(state, state, neutr).
+noun_pl(states, state, neutr).
+noun_sg('state-carrier', 'state-carrier', neutr).
+noun_pl('state-carriers', 'state-carrier', neutr).
+noun_sg('state-head', 'state-head', neutr).
+noun_pl('state-heads', 'state-head', neutr).
+noun_sg(status, status, neutr).
+noun_pl(statuses, status, neutr).
+iv_finsg(steps, step).
+iv_infpl(step, step).
+noun_sg(step, step, neutr).
+noun_pl(steps, step, neutr).
+noun_sg('step-fee-admin', 'step-fee-admin', neutr).
+noun_pl('step-fee-admins', 'step-fee-admin', neutr).
+noun_sg('step-fee-ratio-frame', 'step-fee-ratio-frame', neutr).
+noun_pl('step-fee-ratio-frames', 'step-fee-ratio-frame', neutr).
+noun_sg('step-invariant', 'step-invariant', neutr).
+noun_pl('step-invariants', 'step-invariant', neutr).
+noun_sg('step-set-fee-ratio-frame', 'step-set-fee-ratio-frame', neutr).
+noun_pl('step-set-fee-ratio-frames', 'step-set-fee-ratio-frame', neutr).
+noun_sg('step-treasury', 'step-treasury', neutr).
+noun_pl('step-treasuries', 'step-treasury', neutr).
+noun_sg(strategy, strategy, neutr).
+noun_pl(strategies, strategy, neutr).
+tv_finsg(strips, strip).
+tv_infpl(strip, strip).
+tv_pp(stripped, strip).
+iv_finsg(strips, strip).
+iv_infpl(strip, strip).
+tv_finsg(subs, sub).
+tv_infpl(sub, sub).
+tv_pp(subbed, sub).
+noun_sg('subtype-mk', 'subtype-mk', neutr).
+noun_pl('subtype-mks', 'subtype-mk', neutr).
+tv_finsg(sums, sum).
+tv_infpl(sum, sum).
+tv_pp(summed, sum).
+noun_sg(sum, sum, neutr).
+noun_pl(sums, sum, neutr).
+noun_sg('sum-bound-lt-p', 'sum-bound-lt-p', neutr).
+noun_pl('sum-bound-lt-ps', 'sum-bound-lt-p', neutr).
+tv_finsg(supports, support).
+tv_infpl(support, support).
+tv_pp(supported, support).
+noun_sg('support-at', 'support-at', neutr).
+noun_pl('support-ats', 'support-at', neutr).
+noun_sg('take-out', 'take-out', neutr).
+noun_pl('take-out', 'take-out', neutr).
+tv_finsg(targets, target).
+tv_infpl(target, target).
+tv_pp(targeted, target).
+noun_sg(term, term, neutr).
+noun_pl(terms, term, neutr).
+noun_sg(threat, threat, neutr).
+noun_pl(threats, threat, neutr).
+noun_sg('tick-moves-only-time', 'tick-moves-only-time', neutr).
+noun_pl('tick-moves-only-times', 'tick-moves-only-time', neutr).
+tv_finsg(times, time).
+tv_infpl(time, time).
+tv_pp(timed, time).
+noun_sg(time, time, neutr).
+noun_pl(times, time, neutr).
+noun_sg('timed-consensus-member', 'timed-consensus-member', neutr).
+noun_pl('timed-consensus-members', 'timed-consensus-member', neutr).
+noun_sg('timed-run', 'timed-run', neutr).
+noun_pl('timed-runs', 'timed-run', neutr).
+noun_sg('timeout-finalizes', 'timeout-finalizes', neutr).
+noun_pl('timeout-finalizeses', 'timeout-finalizes', neutr).
+noun_sg(to, to, neutr).
+noun_pl(tos, to, neutr).
+noun_sg('to-typed-carrier', 'to-typed-carrier', neutr).
+noun_pl('to-typed-carriers', 'to-typed-carrier', neutr).
+noun_sg(token, token, neutr).
+noun_pl(tokens, token, neutr).
+tv_finsg(totals, total).
+tv_infpl(total, total).
+tv_pp(totaled, total).
+noun_sg(total, total, neutr).
+noun_pl(totals, total, neutr).
+tv_finsg(transacts, transact).
+tv_infpl(transact, transact).
+tv_pp(transacted, transact).
+noun_sg('transact-can-happen', 'transact-can-happen', neutr).
+noun_pl('transact-can-happens', 'transact-can-happen', neutr).
+noun_sg('transact-inputs-distinct-nullifier', 'transact-inputs-distinct-nullifier', neutr).
+noun_pl('transact-inputs-distinct-nullifiers', 'transact-inputs-distinct-nullifier', neutr).
+noun_sg('transact-not-blocked', 'transact-not-blocked', neutr).
+noun_pl('transact-not-blockeds', 'transact-not-blocked', neutr).
+noun_sg('transact-owned-not-blocked', 'transact-owned-not-blocked', neutr).
+noun_pl('transact-owned-not-blockeds', 'transact-owned-not-blocked', neutr).
+noun_sg('transact-owned-public', 'transact-owned-public', neutr).
+noun_pl('transact-owned-publics', 'transact-owned-public', neutr).
+noun_sg('transact-owned-records-all', 'transact-owned-records-all', neutr).
+noun_pl('transact-owned-records-alls', 'transact-owned-records-all', neutr).
+noun_sg('transact-owned-spends-only-owned', 'transact-owned-spends-only-owned', neutr).
+noun_pl('transact-owned-spends-only-owneds', 'transact-owned-spends-only-owned', neutr).
+noun_sg('transact-owned-value-conserved', 'transact-owned-value-conserved', neutr).
+noun_pl('transact-owned-value-conserveds', 'transact-owned-value-conserved', neutr).
+noun_sg('transact-owned-witness', 'transact-owned-witness', neutr).
+noun_pl('transact-owned-witnesses', 'transact-owned-witness', neutr).
+noun_sg('transact-proof-completeness', 'transact-proof-completeness', neutr).
+noun_pl('transact-proof-completenesses', 'transact-proof-completeness', neutr).
+noun_sg('transact-proof-soundness', 'transact-proof-soundness', neutr).
+noun_pl('transact-proof-soundnesses', 'transact-proof-soundness', neutr).
+noun_sg('transact-public', 'transact-public', neutr).
+noun_pl('transact-publics', 'transact-public', neutr).
+noun_sg('transact-public-outputs-determined', 'transact-public-outputs-determined', neutr).
+noun_pl('transact-public-outputs-determineds', 'transact-public-outputs-determined', neutr).
+noun_sg('transact-root-was-produced', 'transact-root-was-produced', neutr).
+noun_pl('transact-root-was-produceds', 'transact-root-was-produced', neutr).
+noun_sg('transact-spend-can-happen', 'transact-spend-can-happen', neutr).
+noun_pl('transact-spend-can-happens', 'transact-spend-can-happen', neutr).
+noun_sg('transact-spends-only-owned', 'transact-spends-only-owned', neutr).
+noun_pl('transact-spends-only-owneds', 'transact-spends-only-owned', neutr).
+noun_sg('transact-unshield-exact', 'transact-unshield-exact', neutr).
+noun_pl('transact-unshield-exacts', 'transact-unshield-exact', neutr).
+noun_sg('transact-value-conserved', 'transact-value-conserved', neutr).
+noun_pl('transact-value-conserveds', 'transact-value-conserved', neutr).
+noun_sg('transact-witness', 'transact-witness', neutr).
+noun_pl('transact-witnesses', 'transact-witness', neutr).
+tv_finsg(transfers, transfer).
+tv_infpl(transfer, transfer).
+tv_pp(transferred, transfer).
+iv_finsg(transfers, transfer).
+iv_infpl(transfer, transfer).
+noun_sg(transfer, transfer, neutr).
+noun_pl(transfers, transfer, neutr).
+noun_sg('transfer-apply-all', 'transfer-apply-all', neutr).
+noun_pl('transfer-apply-alls', 'transfer-apply-all', neutr).
+noun_sg('transfer-can-happen', 'transfer-can-happen', neutr).
+noun_pl('transfer-can-happens', 'transfer-can-happen', neutr).
+noun_sg('transfer-effect', 'transfer-effect', neutr).
+noun_pl('transfer-effects', 'transfer-effect', neutr).
+noun_sg('transfer-fails-otherwise', 'transfer-fails-otherwise', neutr).
+noun_pl('transfer-fails-otherwises', 'transfer-fails-otherwise', neutr).
+noun_sg('transfer-requires-finalized', 'transfer-requires-finalized', neutr).
+noun_pl('transfer-requires-finalizeds', 'transfer-requires-finalized', neutr).
+noun_sg('transfer-zero-moves-nothing', 'transfer-zero-moves-nothing', neutr).
+noun_pl('transfer-zero-moves-nothings', 'transfer-zero-moves-nothing', neutr).
+noun_sg(tree, tree, neutr).
+noun_pl(trees, tree, neutr).
+noun_sg('tree-depth', 'tree-depth', neutr).
+noun_pl('tree-depths', 'tree-depth', neutr).
+noun_sg('tree-path-correct-of-get-elem', 'tree-path-correct-of-get-elem', neutr).
+noun_pl('tree-path-correct-of-get-elems', 'tree-path-correct-of-get-elem', neutr).
+noun_sg('tree-state', 'tree-state', neutr).
+noun_pl('tree-states', 'tree-state', neutr).
+noun_sg('turbo-order-independent', 'turbo-order-independent', neutr).
+noun_pl('turbo-order-independents', 'turbo-order-independent', neutr).
+noun_sg('turbo-outcome-network', 'turbo-outcome-network', neutr).
+noun_pl('turbo-outcome-networks', 'turbo-outcome-network', neutr).
+noun_sg('turbo-redistribution-unbeatable', 'turbo-redistribution-unbeatable', neutr).
+noun_pl('turbo-redistribution-unbeatables', 'turbo-redistribution-unbeatable', neutr).
+noun_sg('turbo-value-achievable', 'turbo-value-achievable', neutr).
+noun_pl('turbo-value-achievables', 'turbo-value-achievable', neutr).
+noun_sg('turbo-value-along-eq-add-credit', 'turbo-value-along-eq-add-credit', neutr).
+noun_pl('turbo-value-along-eq-add-credits', 'turbo-value-along-eq-add-credit', neutr).
+noun_sg('turbo-value-exists-unique', 'turbo-value-exists-unique', neutr).
+noun_pl('turbo-value-exists-uniques', 'turbo-value-exists-unique', neutr).
+noun_sg('turbo-value-is-value', 'turbo-value-is-value', neutr).
+noun_pl('turbo-value-is-values', 'turbo-value-is-value', neutr).
+noun_sg('turbo-value-upper-bound', 'turbo-value-upper-bound', neutr).
+noun_pl('turbo-value-upper-bounds', 'turbo-value-upper-bound', neutr).
+tv_finsg(turns, turn).
+tv_infpl(turn, turn).
+tv_pp(turned, turn).
+iv_finsg(turns, turn).
+iv_infpl(turn, turn).
+noun_sg('turn-num-record-mono-apply', 'turn-num-record-mono-apply', neutr).
+noun_pl('turn-num-record-mono-applies', 'turn-num-record-mono-apply', neutr).
+noun_sg('turn-num-record-monotone', 'turn-num-record-monotone', neutr).
+noun_pl('turn-num-record-monotones', 'turn-num-record-monotone', neutr).
+noun_sg('two-way', 'two-way', neutr).
+noun_pl('two-ways', 'two-way', neutr).
+noun_sg('unbeatable-by', 'unbeatable-by', neutr).
+noun_pl('unbeatable-bies', 'unbeatable-by', neutr).
+noun_sg('unbeatable-in', 'unbeatable-in', neutr).
+noun_pl('unbeatable-ins', 'unbeatable-in', neutr).
+tv_finsg(unfolds, unfold).
+tv_infpl(unfold, unfold).
+tv_pp(unfolded, unfold).
+iv_finsg(unfolds, unfold).
+iv_infpl(unfold, unfold).
+noun_sg(unshield, unshield, neutr).
+noun_pl(unshields, unshield, neutr).
+noun_sg('unshield-can-happen', 'unshield-can-happen', neutr).
+noun_pl('unshield-can-happens', 'unshield-can-happen', neutr).
+noun_sg('user-npk-ne-contract-npk', 'user-npk-ne-contract-npk', neutr).
+noun_pl('user-npk-ne-contract-npks', 'user-npk-ne-contract-npk', neutr).
+noun_sg('user-recovered', 'user-recovered', neutr).
+noun_pl('user-recovereds', 'user-recovered', neutr).
+noun_sg('v-ch', 'v-ch', neutr).
+noun_pl('v-ches', 'v-ch', neutr).
+noun_sg('v-origin', 'v-origin', neutr).
+noun_pl('v-origins', 'v-origin', neutr).
+noun_sg('v-re', 'v-re', neutr).
+noun_pl('v-res', 'v-re', neutr).
+noun_sg('v-type', 'v-type', neutr).
+noun_pl('v-types', 'v-type', neutr).
+noun_sg('valid-challenge-outcome', 'valid-challenge-outcome', neutr).
+noun_pl('valid-challenge-outcomes', 'valid-challenge-outcome', neutr).
+noun_sg('valid-move-iff', 'valid-move-iff', neutr).
+noun_pl('valid-move-iffs', 'valid-move-iff', neutr).
+noun_sg('valid-response-outcome', 'valid-response-outcome', neutr).
+noun_pl('valid-response-outcomes', 'valid-response-outcome', neutr).
+tv_finsg(validates, validate).
+tv_infpl(validate, validate).
+tv_pp(validated, validate).
+tv_finsg(values, value).
+tv_infpl(value, value).
+tv_pp(valued, value).
+noun_sg(value, value, neutr).
+noun_pl(values, value, neutr).
+noun_sg('values-spendable', 'values-spendable', neutr).
+noun_pl('values-spendables', 'values-spendable', neutr).
+noun_sg(vch, vch, neutr).
+noun_pl(vches, vch, neutr).
+noun_sg(verifier, verifier, neutr).
+noun_pl(verifiers, verifier, neutr).
+tv_finsg(views, view).
+tv_infpl(view, view).
+tv_pp(viewed, view).
+noun_sg(violation, violation, neutr).
+noun_pl(violations, violation, neutr).
+noun_sg('virtual-app-data', 'virtual-app-data', neutr).
+noun_pl('virtual-app-datas', 'virtual-app-data', neutr).
+noun_sg('virtual-setup', 'virtual-setup', neutr).
+noun_pl('virtual-setups', 'virtual-setup', neutr).
+noun_sg(voucher, voucher, neutr).
+noun_pl(vouchers, voucher, neutr).
+noun_sg('w-lsf', 'w-lsf', neutr).
+noun_pl('w-lsfs', 'w-lsf', neutr).
+iv_finsg(wells, well).
+iv_infpl(well, well).
+noun_sg(window, window, neutr).
+noun_pl(windows, window, neutr).
+noun_sg(with, with, neutr).
+noun_pl(withs, with, neutr).
+tv_finsg(withdraws, withdraw).
+tv_infpl(withdraw, withdraw).
+tv_pp(withdrawn, withdraw).
+iv_finsg(withdraws, withdraw).
+iv_infpl(withdraw, withdraw).
+tv_finsg(witnesses, witness).
+tv_infpl(witness, witness).
+tv_pp(witnessed, witness).
+noun_sg(witness, witness, neutr).
+noun_pl(witnesses, witness, neutr).

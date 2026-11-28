@@ -8,6 +8,9 @@
 # exophial runtime: keep only the committed per-repo config
 .exophial/*
 !.exophial/config.yaml
+!.exophial/lkb/
+!.exophial/lkb/lexicon.ulex
+!.exophial/lkb/glossary.txt
 !.exophial/gate/
 !.exophial/gate/Dockerfile
 # The Lean worker doctrine: exophial puts this one file into every worker prompt
