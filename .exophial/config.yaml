@@ -94,6 +94,7 @@ worker_model:
     default: "anthropic/claude-sonnet-5"
     frontier: "anthropic/claude-opus-5"
     gpu5090: "pool/5090"
+    local_5090: "vllm/qwen3.8-27b-ablit"
     hydrogen: "gemini-4-hydrogen-high"
     flash: "gemini-3.8-flash-high"
   routing:
@@ -121,6 +122,10 @@ workers:
     backend: omp
     credential:
       command: ["omp", "token", "anthropic"]
+
+# Default core judge tier resolved against `worker_model.tiers` for `exophial intake`
+# and `exophial gate` (vllm compiles full LKB enum schemas locally without Anthropic 400).
+judge_tier: local_5090
 
 # The ONE LLM transport this deployment reaches a model through (exo-698c / ADR
 # docs/decisions/2026-07-16-llm-transport-seam.md). Config-selected, fail-loud: a
