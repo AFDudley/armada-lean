@@ -1,0 +1,60 @@
+{
+  "id": "derived-aln-38e",
+  "original_statement": "What must hold? State the invariant or expectation this concerns. If a gate validates an invariant then the gate validates a manifest.\nWhat holds now? Describe the current, observed state. armada-lean lacks .agents/plugins/exophial/ (6-event hooks.json and mcp_config.json), scripts/gates/check_invariant_amendment.py, docs/the-gates.md, and the invariant-amendment-guard entry in .pre-commit-config.yaml, and scripts/check.sh --json omits agy_plugin_present=true and amendment_guard_wired=true.\nHow do you see it? Describe exactly how to observe this for yourself \u2014 the steps to reproduce, or how you would demo it. Observe that scripts/check.sh --json exits 0 with JSON fields agy_plugin_present=true and amendment_guard_wired=true.\nWhat constraints apply? State them in plain prose. Correct-by-Construction (Epic 6.3 check-onboarding parity): (1) Reconcile .agents/plugins/exophial/ so hooks.json covers all 6 guard events (SessionStart, PreInvocation, PreToolUse covering write_file and edit_file, PostToolUse, PostInvocation, Stop), mcp_config.json is non-empty JSON, and rules/AGENTS.md + skills/ are present. (2) Add scripts/gates/check_invariant_amendment.py (thin wrapper delegating strictly to 'exophial gate check-amendment --repo <root>') + scripts/gates/CLAUDE.md (if required by claude-md-coverage) + docs/the-gates.md documenting invariant-amendment-guard. (3) Extend scripts/spec_check.py (invoked via scripts/check.sh --json) so its JSON output ALSO includes boolean fields agy_plugin_present (hooks.json has all 6 guard events + PreToolUse write_file/edit_file + mcp_config.json non-empty) and amendment_guard_wired (scripts/gates/check_invariant_amendment.py exists + .pre-commit-config.yaml wires id: invariant-amendment-guard referencing scripts/gates/check_invariant_amendment.py + docs/the-gates.md mentions invariant-amendment-guard). (4) Split commits cleanly for env_change_e2e: Commit 1 adds .agents/plugins/exophial/, scripts/gates/check_invariant_amendment.py, scripts/gates/CLAUDE.md, docs/the-gates.md, and scripts/spec_check.py JSON fields; Commit 2 (env-only: .pre-commit-config.yaml ONLY) adds the invariant-amendment-guard hook (stages: [pre-commit], pass_filenames: false, always_run: true). Use scripts/check.sh with interpreter bash, args ['--json'], and timeout_seconds 300 as the behavior oracle.\nWhere does this apply? (e.g. gateway route, mobile screen, CLI verb) .agents/plugins/exophial/, scripts/gates/, docs/the-gates.md, scripts/spec_check.py, .pre-commit-config.yaml",
+  "restatement": "If a gate X1 validates an invariant then the gate X1 validates a manifest.",
+  "restatement_clauses": [
+    {
+      "id": "g0",
+      "text": "If a gate X1 validates an invariant then the gate X1 validates a manifest."
+    }
+  ],
+  "goal": "If a gate X1 validates an invariant then the gate X1 validates a manifest.",
+  "acceptance_criteria": [
+    "If a gate X1 validates an invariant then the gate X1 validates a manifest. (behavior #1)"
+  ],
+  "request_clauses": [
+    {
+      "id": "c1",
+      "text": "If a gate X1 validates an invariant then the gate X1 validates a manifest. (behavior #1)"
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "description": "If a gate X1 validates an invariant then the gate X1 validates a manifest. (behavior #1)",
+      "max_runs": 1,
+      "proves": "If a gate X1 validates an invariant then the gate X1 validates a manifest. via behavior check #1",
+      "restatement_clause_id": "g0",
+      "then": [
+        {
+          "field": "",
+          "observe": "exit_code",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "agy_plugin_present",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "amendment_guard_wired",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "timeout_seconds": 300,
+      "type": "behavior",
+      "when": {
+        "args": [
+          "--json"
+        ],
+        "interpreter": "bash",
+        "script": "scripts/check.sh",
+        "stdin": ""
+      },
+      "clause_id": "c1"
+    }
+  ]
+}
