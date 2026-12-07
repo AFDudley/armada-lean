@@ -39,5 +39,6 @@ import ArmadaLean.Nitro.Liveness
 import ArmadaLean.Nitro.TakeOut
 import ArmadaLean.Nitro.NonVacuity
 import ArmadaLean.Nitro.OpEquations
+import ArmadaLean.ArmadaNitro
 import ArmadaLean.Spec
 import ArmadaLean.Witness
