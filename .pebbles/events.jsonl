@@ -2360,3 +2360,4 @@
 {"type":"comment","timestamp":"2026-12-07T17:37:15.423650Z","issue_id":"aln-868","payload":{"body":"intake-status: complete"}}
 {"type":"dep_add","timestamp":"2026-12-07T17:37:27.196331Z","issue_id":"aln-868","payload":{"dep_type":"blocks","depends_on":"aln-e8b"}}
 {"type":"dep_add","timestamp":"2026-12-07T17:37:27.909644Z","issue_id":"aln-868","payload":{"dep_type":"blocks","depends_on":"aln-080"}}
+{"type":"comment","timestamp":"2026-12-07T19:15:48.364735Z","issue_id":"aln-080","payload":{"base_sha":"29dd3c4cd940c4772ddde912fcfd4e2ad6760109","body":"base-sha: 29dd3c4cd940c4772ddde912fcfd4e2ad6760109 c80e27142f89b","claim_id":"c80e27142f89b","verdict_kind":"base_sha"}}

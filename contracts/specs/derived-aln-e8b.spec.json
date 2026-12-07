@@ -1,0 +1,67 @@
+{
+  "id": "derived-aln-e8b",
+  "original_statement": "What must hold? State the invariant or expectation this concerns. If a checker inspects a theorem then a report includes a field.\nWhat holds now? Describe the current, observed state. scripts/spec_check.py --json reports theorem_under_test, theorem_in_sorry, theorem_witness_open, and theorem_witness_blocked without a theorem_present field.\nHow do you see it? Describe exactly how to observe this for yourself \u2014 the steps to reproduce, or how you would demo it. The JSON output for ArmadaLean.Pool.shield_creates_exactly has theorem_present equal to true, build_ok equal to true, signatures_ok equal to true, and sorry_count equal to 0.\nWhat constraints apply? State them in plain prose. CLI oracle: bash scripts/check.sh --json ArmadaLean.Pool.shield_creates_exactly (interpreter bash, args [\"--json\", \"ArmadaLean.Pool.shield_creates_exactly\"], timeout_seconds 600) asserting theorem_present == true, build_ok == true, signatures_ok == true, and sorry_count == 0. In scripts/spec_check.py JSON payload, add \"theorem_present\": bool(theorem) and any(m[\"name\"] == theorem or m[\"name\"].endswith(\".\" + theorem) for m in members). Do not alter any Lean file or existing pass/fail semantics. Use scripts/check.sh with interpreter bash, args [\"--json\", \"ArmadaLean.Pool.shield_creates_exactly\"], and timeout_seconds 600 asserting theorem_present == true and build_ok == true as the behavior oracle.\nWhere does this apply? (e.g. gateway route, mobile screen, CLI verb) scripts/spec_check.py",
+  "restatement": "If a checker inspects a theorem then a report includes a field.",
+  "restatement_clauses": [
+    {
+      "id": "g0",
+      "text": "If a checker inspects a theorem then a report includes a field."
+    }
+  ],
+  "goal": "If a checker inspects a theorem then a report includes a field.",
+  "acceptance_criteria": [
+    "If a checker inspects a theorem then a report includes a field. (behavior #1)"
+  ],
+  "request_clauses": [
+    {
+      "id": "c1",
+      "text": "If a checker inspects a theorem then a report includes a field. (behavior #1)"
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "description": "If a checker inspects a theorem then a report includes a field. (behavior #1)",
+      "max_runs": 1,
+      "proves": "If a checker inspects a theorem then a report includes a field. via behavior check #1",
+      "restatement_clause_id": "g0",
+      "then": [
+        {
+          "field": "theorem_present",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "build_ok",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "signatures_ok",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "sorry_count",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "timeout_seconds": 600,
+      "type": "behavior",
+      "when": {
+        "args": [
+          "--json",
+          "ArmadaLean.Pool.shield_creates_exactly"
+        ],
+        "interpreter": "bash",
+        "script": "scripts/check.sh",
+        "stdin": ""
+      },
+      "clause_id": "c1"
+    }
+  ]
+}
