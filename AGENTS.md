@@ -85,10 +85,12 @@ fails when a tracked `ArmadaLean/**/*.lean` file (outside
 only hashes files, so it runs in seconds on every commit and at the
 merge-boundary gate (`stages: [pre-commit, manual]`). A merge that
 changes one of these files without refreshing the hash is the common
-cause: run `python3 scripts/update_gate_baseline.py --hashes-only` to
-refresh `file_hashes` alone, without the full `lake build` and
-decisionScope scan `scripts/update_gate_baseline.py` otherwise runs,
-and commit the result.
+cause: run `python3 scripts/update_gate_baseline.py` to refresh it,
+the real scan (`lake build` plus a full `decisionScope` re-scan), and
+commit the result. There is no hashes-only shortcut: rewriting
+`file_hashes` without re-running `decisionScope` would mark an edited
+file as already scanned and let the gate silently skip it forever
+after (ruling 2026-12-07, armada-lean).
 
 **The gate baseline.** `scripts/gate-baseline.json` is tracked: the
 type-lint summary counts, every `decisionScope` finding, and the sha256

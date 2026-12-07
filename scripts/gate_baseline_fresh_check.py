@@ -14,6 +14,11 @@ Runs at both the `pre-commit` and the `manual` stage
 (`pre-commit run --all-files --hook-stage manual`) both catch a stale
 hash. Only hashes files: no `lake build`, so it stays fast enough to run
 on every commit.
+
+The fix is `python3 scripts/update_gate_baseline.py`: the real scan,
+minutes not seconds. There is no hashes-only shortcut — rewriting
+`file_hashes` without re-running `decisionScope` is exactly the silent
+bypass this hook exists to prevent (ruling 2026-12, armada-lean).
 """
 from __future__ import annotations
 
@@ -56,7 +61,7 @@ def main() -> int:
     print(f"{gate_extra.BASELINE_REL} is stale for {len(stale)} file(s):")
     for relpath in stale:
         print(f"  {relpath}")
-    print("Run: python3 scripts/update_gate_baseline.py --hashes-only")
+    print("Run: python3 scripts/update_gate_baseline.py")
     return 1
 
 
