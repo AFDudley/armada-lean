@@ -31,7 +31,10 @@ environment on each run.
 - nonvacuity_ok: every spec entry with a hypothesis has its witness
   `N.Spec.x.witness : spec_premise% N.Spec.x`, with allowed axioms. A witness
   proved by `sorry` is open required work (`witness_open`). With a THEOREM_NAME,
-  `theorem_witness_open` says whether that theorem's witness is open: one boolean,
+  `theorem_present` says whether a spec theorem named THEOREM_NAME exists
+  (exact match, dotted suffix, or same trailing identifier — so a caller does
+  not need the theorem's exact module prefix). `theorem_witness_open` says
+  whether that theorem's witness is open: one boolean,
   so an acceptance oracle can compare it with `eq` (the oracle grammar has no
   list-membership comparison).
 - witness_blocked: an open witness whose premise reaches a `PRIMITIVE_AXIOMS` name
@@ -284,6 +287,10 @@ def main() -> int:
             "nonvacuity_ok": ok["nonvacuity"],
             "reach_ok": ok["reach"],
             "theorem_under_test": theorem,
+            "theorem_present": bool(theorem) and any(
+                m["name"] == theorem or m["name"].endswith("." + theorem)
+                or m["name"].rsplit(".", 1)[-1] == theorem.rsplit(".", 1)[-1]
+                for m in members),
             "theorem_in_sorry": bool(theorem) and any(
                 n == theorem or n.endswith("." + theorem) for n in sorry),
             "theorem_witness_open": bool(theorem) and any(
