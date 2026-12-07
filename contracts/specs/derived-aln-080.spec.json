@@ -1,0 +1,84 @@
+{
+  "id": "derived-aln-080",
+  "original_statement": "What must hold? State the invariant or expectation this concerns. If a verifier validates a signed state then the verifier requires a group key.\nWhat holds now? Describe the current, observed state. ArmadaLean/HubCustodian.lean does not exist, ArmadaLean.lean declares no hub custodian specification or group-key authorization theorems, and scripts/check.sh --json reports spec_count equal to 197.\nHow do you see it? Describe exactly how to observe this for yourself \u2014 the steps to reproduce, or how you would demo it. The ArmadaLean verification output reports spec_count greater than 197, build_ok equal to true, signatures_ok equal to true, axioms_ok equal to true, nonvacuity_ok equal to true, reach_ok equal to true, and sorry_count equal to 0 as JSON.\nWhat constraints apply? State them in plain prose. CLI oracle: bash scripts/check.sh --json (interpreter bash, args [\"--json\"], timeout_seconds 600) asserting spec_count > 197, build_ok == true, signatures_ok == true, axioms_ok == true, nonvacuity_ok == true, reach_ok == true, and sorry_count == 0. Create ArmadaLean.HubCustodian (imported by ArmadaLean.lean) modeling custodian deposit, withdrawal, execute replay guard (strictly monotonic nonce), group-key rotation (onlySelf), and EIP-1271 channel-state authorization under the custodian FROST group key only (zero delegate ECDSA or hot-key fallback path), using Dolev-Yao / opaque cryptographic verification predicate, adding cited spec definitions (ArmadaLean.HubCustodian.Spec.*) with non-vacuity witnesses and ReachableState premises proving authorization soundness (isValidSignature_iff_groupKey, only_group_key_authorizes), replay rejection (nonce_strictly_monotone), and custody conservation with zero sorry/admit/custom axiom under Lean v4.35.0 and passing scripts/type_lint.lean. Update lint baselines only if required per scripts/spec_check.py. Use scripts/check.sh with interpreter bash, args [\"--json\"], and timeout_seconds 600 asserting spec_count > 197, build_ok == true, signatures_ok == true, nonvacuity_ok == true, and sorry_count == 0 as the behavior oracle.\nWhere does this apply? (e.g. gateway route, mobile screen, CLI verb) ArmadaLean/HubCustodian.lean (new), ArmadaLean.lean",
+  "restatement": "If a verifier X1 validates a signed-state then the verifier X1 requires a group-key.",
+  "restatement_clauses": [
+    {
+      "id": "g0",
+      "text": "If a verifier X1 validates a signed-state then the verifier X1 requires a group-key."
+    }
+  ],
+  "goal": "If a verifier X1 validates a signed-state then the verifier X1 requires a group-key.",
+  "acceptance_criteria": [
+    "If a verifier X1 validates a signed-state then the verifier X1 requires a group-key. (behavior #1)"
+  ],
+  "request_clauses": [
+    {
+      "id": "c1",
+      "text": "If a verifier X1 validates a signed-state then the verifier X1 requires a group-key. (behavior #1)"
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "description": "If a verifier X1 validates a signed-state then the verifier X1 requires a group-key. (behavior #1)",
+      "max_runs": 1,
+      "proves": "If a verifier X1 validates a signed-state then the verifier X1 requires a group-key. via behavior check #1",
+      "restatement_clause_id": "g0",
+      "then": [
+        {
+          "field": "spec_count",
+          "observe": "stdout_json",
+          "op": "gt",
+          "value": 197
+        },
+        {
+          "field": "build_ok",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "signatures_ok",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "axioms_ok",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "nonvacuity_ok",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "reach_ok",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "sorry_count",
+          "observe": "stdout_json",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "timeout_seconds": 600,
+      "type": "behavior",
+      "when": {
+        "args": [
+          "--json"
+        ],
+        "interpreter": "bash",
+        "script": "scripts/check.sh",
+        "stdin": ""
+      },
+      "clause_id": "c1"
+    }
+  ]
+}
