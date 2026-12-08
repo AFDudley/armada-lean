@@ -20,7 +20,11 @@ fi
 
 fail=0
 for f in "${files[@]}"; do
-    out=$(lake env lean --json -Dweak.says.verify=true "$f" 2>&1) || true
+    if out=$(lake env lean --json -Dweak.says.verify=true "$f" 2>&1); then
+        status=0
+    else
+        status=$?
+    fi
     errs=$(printf '%s\n' "$out" | python3 -c '
 import json, sys
 n = 0
@@ -39,6 +43,13 @@ print(n)
 ')
     if [ "$errs" != "0" ]; then
         echo "FAIL $f ($errs recorded search(es) drifted)" >&2
+        fail=1
+    elif [ "$status" -ne 0 ]; then
+        # `lean` exited non-zero with no parsed JSON error at all: a crash
+        # (OOM, panic, a toolchain mismatch) rather than a reported `says`
+        # drift. Fail loud instead of reading this as "zero errors found".
+        echo "FAIL $f (lean exited $status with no parsed JSON error; output:)" >&2
+        printf '%s\n' "$out" >&2
         fail=1
     fi
 done
