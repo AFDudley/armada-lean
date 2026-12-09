@@ -65,8 +65,10 @@ theorem poolMotiveOnly {spent : NullifierSet} {ns : List ArmadaLean.Term}
 /-- Names the tree-insertion operations only through the type of
     `Step.shield`, which the statement names. -/
 theorem poolConstructorOnly {s : PoolState} (token : Token) (x : Nat) (npk : ArmadaLean.Term)
-    (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.feeRatio x)) : ∃ s', Step s s' :=
-  ⟨_, Step.shield token x npk hValue hSpendable⟩
+    (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.feeRatio x))
+    (hSpendableFee : Spendable (shieldFee s.feeRatio x)) : ∃ s', Step s s' :=
+  ⟨_, Step.shield token x npk hValue hSpendable hSpendableFee
+    (shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk) rfl⟩
 
 /-- Throws unless `layerHits` on `n` against `ops` is `expected`. -/
 def expectHits (n : Name) (ops : Array Name) (expected : Array Name) : MetaM Unit := do

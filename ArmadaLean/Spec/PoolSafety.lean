@@ -27,8 +27,8 @@ Sources. Each step moves tokens and note value by the same amount: a shield pull
 the note's value into the pool and checks the received amount,
 `require(balanceAfter - balanceBefore == base, …)` (ShieldModule.sol:300-309); an unshield
 pays exactly the unshield note's value out, `token.safeTransfer(recipient, _note.value)`
-(TransactModule.sol:406-422); a spend marks each input note's nullifier once
-(TransactModule.sol:379-386); and a proof's inputs equal its outputs, `sumIn === sumOut`
+(TransactModule.sol:434); a spend marks each input note's nullifier once
+(TransactModule.sol:392-398); and a proof's inputs equal its outputs, `sumIn === sumOut`
 (Transact.circom:143 at commit `e79919d`). S-RG ("RAILGUN Core System & Protocol",
 `ArmadaLean.Pool` module comment) states the same split: "Deposit amount + input amounts =
 withdrawal amount + output amounts, so no one can create tokens out of thin air", and the
@@ -36,8 +36,7 @@ contract "transfers tokens from the user wallet to itself … or transfers token
 to the specified user wallet address". armada-poc states this exact invariant as a Foundry
 invariant test, `invariant_poolCoversUnspentNotesPerToken`: `assertEq(usdc.balanceOf(address(pool)),
 handler.ghostTotal(address(usdc)), "USDC notes not backed")`
-(PrivacyPoolSolvencyInvariant.t.sol:475-478; upstream `64436c14` extends it to the yield
-vault's shares, :617-621). RAILGUN's documentation: "The Merkle Tree keeps track of all
+(PrivacyPoolSolvencyInvariant.t.sol:617-621). RAILGUN's documentation: "The Merkle Tree keeps track of all
 balances held by 0zk addresses in the system which can only be updated if proof that passes
 the cryptographic validation rules is submitted to the RAILGUN smart contracts"
 (docs.railgun.org/wiki/learn/using-private-tokens, line 5). -/
@@ -112,7 +111,7 @@ in `s.spent tn`, since spending never un-marks a nullifier) with
 `ArmadaLean.PoolOwned.owned_no_double_spend` (a successful `markSpent` call's
 nullifiers are all fresh against the *current* spent set — the same freshness check
 covers `transact` and `transactOwned`, since both call `_accumulateAndNullify`,
-TransactModule.sol:379-386). S-RG, "RAILGUN Core System & Protocol": "The contract
+TransactModule.sol:385-411). S-RG, "RAILGUN Core System & Protocol": "The contract
 checks to make sure: ... That it hasn't seen the nullifiers before, eliminating any
 double spends." -/
 def Spec.pool_no_double_spend : Prop :=
@@ -208,15 +207,17 @@ def Spec.transact_unshield_exact : Prop :=
         listSum (newNotes.map CommitmentPreimage.value)
 
 /--
-**A shield of the gross amount `x` creates exactly one note of `shieldBase r x`, at a
-fresh position, and pays `shieldFee r x` to the treasury.** `r` is the deployment fee
-rate `s.feeRatio`. By `Step.shield`'s construction: some tree `tn` and position `pos`
-had no leaf before the step (`(s.leavesAt' tn)[pos]? = none`) and hold the new note's
-commitment after it; the live set of the shielded token gains exactly the entry
-`((tn, pos), ⟨npk, token, shieldBase r x⟩)`; the pool's custody of that token rises by
-exactly `shieldBase r x`; the treasury's fees of that token rise by exactly
-`shieldFee r x`; the two parts add up to `x` (`fee_conservation`); nothing changes for
-any other token; no second ("fee") note is created. Contract: `_validateCommitmentPreimage`
+**A shield of the gross amount `x` creates exactly the batch `shieldNotes` computes,**
+at a fresh run of positions, and pays `shieldFee r x` to the treasury
+(reaffirming 2026-10-18 labbook Ruling 15; operator ruling 2026-12-09, Ruling 3:
+shield fees are shielded, not paid out as a plain transfer). `r` is the deployment
+fee rate `s.feeRatio`. By `Step.shield`'s construction: some tree `tn` and a run of
+positions starting at `pos` had no leaf before the step (`(s.leavesAt' tn)[pos]? =
+none`); the live set of the shielded token gains exactly the batch `shieldNotes`
+computes, tagged with those positions; the pool's custody of that token rises by the
+WHOLE gross amount `x`; the treasury's fees of that token rise by exactly
+`shieldFee r x`; the batch's own values sum to `x` (`shieldNotes_sum`); nothing
+changes for any other token. Contract: `_validateCommitmentPreimage`
 (ShieldModule.sol:244), `_transferTokenIn` (ShieldModule.sol:324-340), `_getFee`
 (ShieldModule.sol:353-371), insertion (ShieldModule.sol:79-83). No capacity hypothesis:
 a full tree rolls over (`insertLeaves`). S-RG, "RAILGUN Core System & Protocol": "Then
@@ -226,16 +227,17 @@ is specified ... The hashes of the output UTXOs are then added to the Merkle tre
     Every state: constructs one Step.shield from its own hypotheses; holds for every state. -/
 def Spec.shield_creates_exactly : Prop :=
   ∀ {s : PoolState} (token : Token) (x : Nat) (npk : Term)
-    (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.feeRatio x)),
+    (hValue : 0 < x) (hSpendable : ShieldSpendable s.feeRatio x),
     Claim <|
     ∃ s', Step s s' ∧ ∃ tn pos : Nat,
       (s.leavesAt' tn)[pos]? = none ∧
-      (s'.leavesAt' tn)[pos]? = some (hashCommitment ⟨npk, token, shieldBase s.feeRatio x⟩) ∧
       s'.live token =
-        ((tn, pos), (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)) :: s.live token ∧
-      s'.held token = s.held token + shieldBase s.feeRatio x ∧
+        withTreePositionsFrom tn pos
+          (shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk) ++ s.live token ∧
+      s'.held token = s.held token + x ∧
       s'.treasuryFees token = s.treasuryFees token + shieldFee s.feeRatio x ∧
-      shieldBase s.feeRatio x + shieldFee s.feeRatio x = x ∧
+      listSum ((shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk).map
+        CommitmentPreimage.value) = x ∧
       (∀ t, t ≠ token → s'.live t = s.live t ∧ s'.held t = s.held t ∧
         s'.treasuryFees t = s.treasuryFees t)
 
@@ -330,7 +332,7 @@ def Spec.transact_spend_can_happen : Prop :=
 def Spec.shield_can_happen : Prop :=
   ∀ (s : ReachableState Pool.machine) (token : Token)
     (x : Nat) (npk : Term)
-    (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.state.feeRatio x)),
+    (hValue : 0 < x) (hSpendable : ShieldSpendable s.state.feeRatio x),
     Claim <|
     ∃ s', Step s.state s'
 
@@ -594,7 +596,7 @@ def Spec.spend_not_blocked : Prop :=
 
 /-- `spend_not_blocked` for a pending `Step.transact`: its state checks stay true across
     any step that spends none of its input notes.
-    Source: TransactModule.sol:373-399,538; operator ruling 2026-10-28 (pool symbolic types approval). -/
+    Source: TransactModule.sol:392-398; operator ruling 2026-10-28 (pool symbolic types approval). -/
 def Spec.transact_not_blocked : Prop :=
   ∀ (s : ReachableState Pool.machine) {s' : PoolState} (hstep : Step s.state s')
     {N M : Nat} {w : TransactWitness N M} {pub : TransactPublic N M} {bp : BoundParams}
@@ -608,7 +610,8 @@ def Spec.transact_not_blocked : Prop :=
 
 /-- `spend_not_blocked` for a pending `Step.transactOwned`: its state checks stay true
     across any step that spends none of its input notes.
-    Source: TransactModule.sol:373-399,538; operator ruling 2026-10-28 (pool symbolic types approval). -/
+    Source: TransactModule.sol:392-398 (plain-path mechanism; the owned path has no upstream
+    equivalent, see the module header); operator ruling 2026-10-28 (pool symbolic types approval). -/
 def Spec.transactOwned_not_blocked : Prop :=
   ∀ (s : ReachableState Pool.machine) {s' : PoolState} (hstep : Step s.state s')
     {N M : Nat} {w : TransactOwnedWitness N M} {pub : TransactOwnedPublic N M}
@@ -715,20 +718,23 @@ def Pool.Spec.apply_backward_refinement : Prop :=
     Claim <|
     ∃ s' : PoolState, Step s.state s' ∧ s'.contract = t
 
-/-- **Run refinement, over every list of calls (rule PE7).** Every list of calls that
+/-- **Run refinement** (rule PE7, operator ruling 2026-11-09): every list of calls that
 `Pool.apply verify` accepts in order from the genesis contract reaches the contract of some
 reachable state.
 
 For every list of calls, when `Pool.apply verify` accepts them one after another starting from
 `(genesis r feeAdmin treasury).contract`, the state the run leaves is `s.contract` for some
 reachable `s`, under the same hypothesis as PE5: every public input `verify` accepts has a
-witness that satisfies the circuit.
+witness that satisfies the circuit. Proved by induction on the list
+(`Pool.applyRun_reaches_contract`), applying `Pool.apply_backward_refinement` at each call; the
+base case is `genesis`'s own reachability (`Reachable.genesis`).
 
 Source: docs/pool-executable.md rule PE7 (operator ruling 2026-11-09). -/
 def Pool.Spec.apply_backward_refinement_run : Prop :=
   ∀ (verify : Pool.Verifier) (hReal : verify.Realizes)
     (hTS : TransactProofSoundness) (hOS : OwnedProofSoundness)
-    (r : FeeRatio) (feeAdmin treasury : Term) (cs : List Pool.Call) {t : Pool.ContractState}
+    (r : FeeRatio) (feeAdmin : Term) (treasury : Address) (cs : List Pool.Call)
+    {t : Pool.ContractState}
     (h : Pool.applyRun verify (genesis r feeAdmin treasury).contract cs = some t),
     Claim <|
     ∃ s : PoolState, Reachable s ∧ s.contract = t

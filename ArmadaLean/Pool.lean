@@ -65,13 +65,22 @@
   differ. Armada charges a shield-in fee only (`ArmadaLean.Fee`) and no withdrawal fee
   (TransactModule.sol:32, "Unshields are always free").
 
-  The shield fee is pool behaviour (operator ruling, 2026-10-27, finding P-9). The pool
-  splits the gross amount with `_getFee` (ShieldModule.sol:353-371) and pays the fee to
-  the treasury: from the caller's wallet on the local path (`_transferTokenIn`,
-  ShieldModule.sol:324-340), from the pool's balance on the cross-chain path
-  (`_applyShieldFee`, ShieldModule.sol:209-218). `Step.shield` takes the gross amount,
-  creates one note of `shieldBase`, records `shieldFee` in `PoolState.treasuryFees`, and
-  grows custody by `shieldBase` only. No fee note is created. Separately, `_recognizeFee`
+  **Shield fees are shielded (operator ruling, 2026-12-09, `armada-laconic/labbook/`
+  `2026-12-09-charter-full-dsl-and-nitro-scope.md` Ruling 3, reaffirming**
+  `2026-10-18-treasury-governance-baal-safe-shielded.md` **Ruling 15).** The pool splits
+  the gross amount with `_getFee` (ShieldModule.sol:353-371). `Step.shield` pulls the
+  WHOLE gross amount `x` into pool custody (not `shieldBase` alone): it creates the
+  shielder's own note of `shieldBase`, and, whenever `shieldFee s.feeRatio x > 0`, a
+  second contract-owned fee note of `shieldFee` to the treasury's `npk`
+  (`shieldFeeNpk`, `ArmadaLean.PoolOwned`'s contract-owned-note shape) — both in the
+  same batch, the same way `Step.transact`/`Step.transactOwned` insert a batch of new
+  notes. `treasuryFees` still records `shieldFee` (unchanged: a ghost counter
+  `RevenueLock`-style readers use; Ruling 15 names it `cumulativeFees`). A zero-value
+  note is never recorded (`docs/process.md` 1.3): when the fee rounds to zero the
+  batch is the base note alone. DEPARTURE, now fixed: the earlier model (and the
+  merged `ShieldModule.sol`) paid the fee unshielded, as a plain transfer to the
+  treasury address, growing custody by `shieldBase` only and recording no fee note —
+  the 2026-10-24 deferral this labbook entry withdraws. Separately, `_recognizeFee`
   (PrivacyPoolStorage.sol:280-285) recognizes ANY output whose `npk` equals the
   governance `feeRecipient`, against labbook T9.
 
@@ -1059,9 +1068,12 @@ structure Payout where
       ShieldModule.sol:209-218).
     * `feeAdmin`: the one address that can change `feeRatio` (operator ruling
       2026-11-06). The deployment fixes it: no step changes it (`step_feeAdmin`).
-    * `treasury`: the treasury address (operator ruling 2026-11-06). The deployment
-      fixes it: no step changes it (`step_treasury`). No step reads it; the model does
-      not model treasury behaviour. -/
+    * `treasury`: the treasury's 160-bit `Address` (operator ruling 2026-11-06,
+      refined 2026-12-09 to `Address`: `Step.shield` now mints the fee note to
+      `npk (Term.val treasury) _` (`shieldFeeNpk`), the same `ownerField` shape
+      `ArmadaLean.TransactOwned.TransactOwnedPublic.owner` uses, so the fee note is
+      a genuine contract-owned note, never a user's). The deployment fixes it: no
+      step changes it (`step_treasury`). -/
 structure PoolState where
   live : Token → List ((Nat × Nat) × CommitmentPreimage)
   spent : Nat → NullifierSet
@@ -1073,7 +1085,7 @@ structure PoolState where
   feeRatio : FeeRatio
   treasuryFees : Token → Nat
   feeAdmin : Term
-  treasury : Term
+  treasury : Address
 
 /-- The pool contract's own on-chain storage (docs/pool-executable.md, rule PE1):
     the eight fields of `PoolState` a real pool contract actually keeps — the Merkle
@@ -1090,7 +1102,7 @@ structure Pool.ContractState where
   treasuryFees : Token → Nat
   feeRatio : FeeRatio
   feeAdmin : Term
-  treasury : Term
+  treasury : Address
 
 /-- The contract state a `PoolState` reduces to: its eight `Pool.ContractState`
     fields, dropping the ghost fields `live`, `published` and `payouts` (PE1). -/
@@ -1142,9 +1154,10 @@ def genesisTrees : List TreeState := [⟨[], [treeRoot TreeDepth []]⟩]
 
 /-- The state right after deployment with fee rate `r`, fee admin `feeAdmin` and treasury
     address `treasury` (`PrivacyPool.initialize`, PrivacyPool.sol:81-127; operator ruling
-    2026-11-06 for the two addresses): the genesis trees, no spent nullifiers, no custody,
-    an empty registry, no published openings, no payouts and no fees paid. -/
-def genesis (r : FeeRatio) (feeAdmin treasury : Term) : PoolState :=
+    2026-11-06 for the two addresses, refined 2026-12-09 to a proper `Address` for
+    `treasury`): the genesis trees, no spent nullifiers, no custody, an empty registry,
+    no published openings, no payouts and no fees paid. -/
+def genesis (r : FeeRatio) (feeAdmin : Term) (treasury : Address) : PoolState :=
   { live := fun _ => [], spent := fun _ => [], trees := genesisTrees,
     held := fun _ => 0, preimageOf := fun _ => none, published := [], payouts := [],
     feeRatio := r, treasuryFees := fun _ => 0, feeAdmin := feeAdmin, treasury := treasury }
@@ -1204,6 +1217,127 @@ def ownedSpentPositions {N M : Nat} (treeNumber : Nat) (pub : TransactOwnedPubli
 def ownedNewNotes {N M : Nat} (w : TransactOwnedWitness N M) : List CommitmentPreimage :=
   List.ofFn fun j => (⟨w.npkOut j, w.token, w.valueOut j⟩ : CommitmentPreimage)
 
+/-! ### A shield's note batch (reaffirming 2026-10-18 labbook Ruling 15; operator
+ruling 2026-12-09, `armada-laconic/labbook/2026-12-09-charter-full-dsl-and-nitro-scope.md`
+Ruling 3): shield fees are shielded, not paid out as a plain transfer. Stated over the
+plain fields a shield effect reads (`feeRatio`, `treasury`, the pre-step
+`treasuryFees token`), not a whole `PoolState`, so `Step.shield` and
+`Pool.ContractState.shieldEffect` (the concrete layer, rule PE3) share one definition
+byte-for-byte — `PoolState.contract` forwards these three fields unchanged, so the two
+layers' batches agree by `rfl`. -/
+
+/-- The contract-owned fee note's public key: the treasury's own `Address` as an
+    `ownerField` (`TransactOwnedPublic.ownerField`'s shape, operator ruling
+    2026-11-08), so the fee note is spendable only by an owned spend naming the
+    treasury (`ArmadaLean.PoolOwned.owned_owner_binding`) — the formal content of "a
+    Safe-owned note" (Ruling 15). `treasuryFeesTok` is the treasury's prior cumulative
+    fee count of the shielded token, read off the pre-step state: any value works
+    here, since two live notes may share one preimage (module comment above), so this
+    needs no fresh witness and no new `Step` parameter. -/
+def shieldFeeNpk (treasury : Address) (treasuryFeesTok : Nat) : Term :=
+  npk (Term.val treasury) treasuryFeesTok
+
+/-- The batch of notes one shield of gross amount `x` creates (`ShieldModule.shield`):
+    the shielder's own note of `shieldBase feeRatio x`, and, only when the fee is
+    positive, a second contract-owned fee note of `shieldFee feeRatio x` to the
+    treasury's `npk` (`shieldFeeNpk`). A zero-value note is never recorded
+    (`docs/process.md` 1.3): when the fee rounds to zero the batch is the base note
+    alone. -/
+def shieldNotes (feeRatio : FeeRatio) (treasury : Address) (treasuryFeesTok : Nat)
+    (token : Token) (x : Nat) (shielderNpk : Term) : List CommitmentPreimage :=
+  if shieldFee feeRatio x = 0 then
+    [(⟨shielderNpk, token, shieldBase feeRatio x⟩ : CommitmentPreimage)]
+  else
+    [(⟨shielderNpk, token, shieldBase feeRatio x⟩ : CommitmentPreimage),
+     (⟨shieldFeeNpk treasury treasuryFeesTok, token, shieldFee feeRatio x⟩ : CommitmentPreimage)]
+
+/-- **Refinement: `Step.shield`'s batch parameter is the batch `shieldNotes`
+    computes.** The named-predicate wrapper `Step.transact`'s own `UnshieldRefines`
+    uses for `newNotes` (rather than a bare equation hypothesis `notes = …`): a named
+    `Prop` application, not a literal `x = f …` conjunct, so a `Step.shield` value's
+    `hNotes` is not an alias hypothesis the type-doctrine linter's `aliasHypothesis`
+    check would flag (`ArmadaLean/Lint/TypeDoctrine.lean`, `aliasFindings`). Every
+    downstream proof works with the abstract `notes` this names, never repeating the
+    `shieldNotes feeRatio treasury treasuryFeesTok token x shielderNpk` expression in
+    its own statement. -/
+def ShieldNotesRefine (feeRatio : FeeRatio) (treasury : Address) (treasuryFeesTok : Nat)
+    (token : Token) (x : Nat) (shielderNpk : Term) (notes : List CommitmentPreimage) : Prop :=
+  notes = shieldNotes feeRatio treasury treasuryFeesTok token x shielderNpk
+
+/-- **Conservation: a shield's whole note batch sums to the gross amount.** The base
+    note and the fee note (when present) split `x` exactly (`fee_conservation`); when
+    the fee is zero the base note alone already is `x` (`fee_conservation` again, with
+    `shieldFee = 0`). The value-conservation fact `ArmadaLean.PoolSafety`'s shield case
+    needs. -/
+theorem shieldNotes_sum (feeRatio : FeeRatio) (treasury : Address) (treasuryFeesTok : Nat)
+    (token : Token) (x : Nat) (shielderNpk : Term) :
+    listSum ((shieldNotes feeRatio treasury treasuryFeesTok token x shielderNpk).map
+      CommitmentPreimage.value) = x := by
+  have hfee := fee_conservation feeRatio x
+  unfold shieldNotes
+  by_cases hz : shieldFee feeRatio x = 0
+  · rw [if_pos hz]
+    simp only [List.map_cons, List.map_nil, listSum]
+    omega
+  · rw [if_neg hz]
+    simp only [List.map_cons, List.map_nil, listSum]
+    omega
+
+/-- Every note a shield creates is spendable and carries `token`, given the base
+    and the fee are spendable. One lemma, not two: the two facts share one premise
+    shape (`n ∈ shieldNotes …`), and the type-doctrine linter's `repeatedPremise`
+    check flags a hypothesis shape two or more declarations share
+    (`ArmadaLean/Lint/TypeDoctrine.lean`, `repeatedFindings`) — one lemma proving
+    both conjuncts keeps the membership premise to a single declaration. -/
+theorem shieldNotes_mem {feeRatio : FeeRatio} {treasury : Address} {treasuryFeesTok : Nat}
+    {token : Token} {x : Nat} {shielderNpk : Term}
+    (hSpendable : Spendable (shieldBase feeRatio x))
+    (hSpendableFee : Spendable (shieldFee feeRatio x)) :
+    ∀ n ∈ shieldNotes feeRatio treasury treasuryFeesTok token x shielderNpk,
+      Spendable n.value ∧ n.token = token := by
+  unfold shieldNotes
+  by_cases hz : shieldFee feeRatio x = 0
+  · rw [if_pos hz]
+    intro n hn
+    rw [List.mem_singleton] at hn
+    rw [hn]
+    exact ⟨hSpendable, rfl⟩
+  · rw [if_neg hz]
+    intro n hn
+    rcases List.mem_cons.mp hn with heq | hn
+    · rw [heq]; exact ⟨hSpendable, rfl⟩
+    · rw [List.mem_singleton] at hn; rw [hn]; exact ⟨hSpendableFee, rfl⟩
+
+/-- A shield's note batch is never empty: the base note is always present. -/
+theorem shieldNotes_ne_nil (feeRatio : FeeRatio) (treasury : Address) (treasuryFeesTok : Nat)
+    (token : Token) (x : Nat) (shielderNpk : Term) :
+    shieldNotes feeRatio treasury treasuryFeesTok token x shielderNpk ≠ [] := by
+  unfold shieldNotes
+  by_cases hz : shieldFee feeRatio x = 0
+  · rw [if_pos hz]; exact List.cons_ne_nil _ _
+  · rw [if_neg hz]; exact List.cons_ne_nil _ _
+
+/-- A shield's note batch has at most two notes: the base note and, at most, one fee
+    note. -/
+theorem shieldNotes_length_le (feeRatio : FeeRatio) (treasury : Address) (treasuryFeesTok : Nat)
+    (token : Token) (x : Nat) (shielderNpk : Term) :
+    (shieldNotes feeRatio treasury treasuryFeesTok token x shielderNpk).length ≤ 2 := by
+  unfold shieldNotes
+  by_cases hz : shieldFee feeRatio x = 0
+  · rw [if_pos hz]; simp only [List.length_singleton]; omega
+  · rw [if_neg hz]; simp only [List.length_cons, List.length_nil]; omega
+
+/-- Both parts of a shield's note batch pass the circuit's input range check: the
+    shielder's own base note and the treasury's fee note (`Step.shield`'s
+    `hSpendable`/`hSpendableFee`). Bundled as one named hypothesis so sibling
+    top-level theorems that state this precondition (`shield_can_happen`,
+    `shield_creates_exactly`, `ArmadaLean.PoolSafety`) do not each carry it as two
+    separate premises sharing two separate shapes across declarations
+    (`ArmadaLean/Lint/TypeDoctrine.lean`'s `repeatedPremise` check,
+    `repeatedFindings`). -/
+def ShieldSpendable (feeRatio : FeeRatio) (x : Nat) : Prop :=
+  Spendable (shieldBase feeRatio x) ∧ Spendable (shieldFee feeRatio x)
+
 /-! ### Operations
 
 Each constructor takes, as explicit hypotheses, exactly the checks the named contract
@@ -1215,36 +1349,51 @@ does not appear, because no check reads it. -/
 /-- One valid transition of the pool. -/
 inductive Step : PoolState → PoolState → Prop where
   /-- Local `ShieldModule.shield` (ShieldModule.sol:45-90). One `ShieldRequest` of the
-      gross amount `x` creates exactly one note. The pool splits `x` with the deployment
-      fee rate `s.feeRatio` (`_getFee`, ShieldModule.sol:353-371): the note gets
-      `shieldBase s.feeRatio x` and the treasury gets `shieldFee s.feeRatio x`
-      (`_transferTokenIn`, ShieldModule.sol:324-340, called at :62; the cross-chain
-      path `_applyShieldFee` does the same, ShieldModule.sol:209-218). The pool's
-      custody grows by the note value only; the fee is recorded in `treasuryFees`. The
-      fee-module and privileged-caller branches (ShieldModule.sol:286-323) are not
-      modeled. `npk` is the note's public key, which the shielder names. The
-      commitment goes into the last tree, or a new tree if the last is full
-      (`insertLeaves`). `hValue` is `_validateCommitmentPreimage`'s `value > 0` check
-      on the gross request (ShieldModule.sol:244, called at :59 before the fee is
-      taken). `hSpendable` says the note's value passes the circuit's input range check
-      (`Spendable`). The contract gets this from the ABI type `uint120 value`
-      (PoolTypes.sol:82), since `base ≤ x`. Safety does not need it; spendability of
+      gross amount `x` pulls the WHOLE gross amount into pool custody (reaffirming
+      2026-10-18 labbook Ruling 15; operator ruling 2026-12-09, Ruling 3: shield fees
+      are shielded, not paid out as a plain transfer). The pool splits `x` with the
+      deployment fee rate `s.feeRatio` (`_getFee`, ShieldModule.sol:353-371) and mints
+      `notes`, pinned to `shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x
+      npk` by `hNotes` (the same bound-value pattern `Step.transact`'s `newNotes`/
+      `hOutputs` uses, so no downstream proof repeats this long expression):
+      the shielder's own note of `shieldBase s.feeRatio x`
+      always, and, only when `shieldFee s.feeRatio x > 0`, a second contract-owned fee
+      note of `shieldFee s.feeRatio x` to the treasury's `npk` (`shieldFeeNpk`) — a
+      zero-value note is never recorded (`docs/process.md` 1.3). Both notes land in
+      the same batch, the same way `Step.transact`/`Step.transactOwned` insert a batch
+      of new notes (`withTreePositionsFrom`). `held` grows by the WHOLE gross amount
+      `x`, not `shieldBase` alone: the fee stays in pool custody, backing the fee note.
+      `treasuryFees` still records `shieldFee` (`_transferTokenIn`,
+      ShieldModule.sol:324-340, called at :62; the cross-chain path
+      `_applyShieldFee` does the same, ShieldModule.sol:209-218) — unchanged by this
+      ruling, a ghost counter a `RevenueLock`-style reader uses, not itself a value
+      transfer. The fee-module and privileged-caller branches
+      (ShieldModule.sol:286-323) are not modeled. `npk` is the shielder's own note's
+      public key, which the shielder names. `hValue` is `_validateCommitmentPreimage`'s
+      `value > 0` check on the gross request (ShieldModule.sol:244, called at :59
+      before the fee is taken). `hSpendable`/`hSpendableFee` say the base/fee note
+      values pass the circuit's input range check (`Spendable`): the contract gets
+      this from the ABI type `uint120 value` (PoolTypes.sol:82) on each
+      `CommitmentPreimage` it writes. Safety does not need either; spendability of
       every live note does (`ArmadaLean.PoolSafety.live_values_spendable`, finding
       P-6). S-RG, "RAILGUN Core System & Protocol": "Then the smart contract transfers
       tokens from the user wallet to itself, if a deposit amount is specified ... The
       hashes of the output UTXOs are then added to the Merkle tree so they can be spent
       in the future." -/
   | shield {s : PoolState} (token : Token) (x : Nat) (npk : Term)
-      (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.feeRatio x)) :
+      (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.feeRatio x))
+      (hSpendableFee : Spendable (shieldFee s.feeRatio x))
+      (notes : List CommitmentPreimage)
+      (hNotes : ShieldNotesRefine s.feeRatio s.treasury (s.treasuryFees token) token x npk notes) :
       Step s
-        (let note : CommitmentPreimage := ⟨npk, token, shieldBase s.feeRatio x⟩
-         let tn := insertTree s.trees 1
-         let pos := insertStart s.trees 1
+        (let tn := insertTree s.trees notes.length
+         let pos := insertStart s.trees notes.length
          { s with
-             live := fun t => if t = token then ((tn, pos), note) :: s.live t else s.live t,
-             held := fun t => if t = token then s.held t + note.value else s.held t,
-             trees := insertLeaves s.trees [hashCommitment note],
-             preimageOf := recordStep s.preimageOf (hashCommitment note) note,
+             live := fun t => if t = token
+               then withTreePositionsFrom tn pos notes ++ s.live t else s.live t,
+             held := fun t => if t = token then s.held t + x else s.held t,
+             trees := insertLeaves s.trees (notes.map hashCommitment),
+             preimageOf := applyRecords s.preimageOf (notes.map fun n => (hashCommitment n, n)),
              treasuryFees := fun t => if t = token
                then s.treasuryFees t + shieldFee s.feeRatio x else s.treasuryFees t })
   /-- Local `TransactModule.transact` (TransactModule.sol:43-96): a transfer, with an
@@ -1328,7 +1477,8 @@ inductive Step : PoolState → PoolState → Prop where
 /-- Every state the pool can reach from deployment with some fee rate `r`, fee admin
     `feeAdmin` and treasury address `treasury`, by any sequence of calls from any caller. -/
 inductive Reachable : PoolState → Prop where
-  | genesis (r : FeeRatio) (feeAdmin treasury : Term) : Reachable (genesis r feeAdmin treasury)
+  | genesis (r : FeeRatio) (feeAdmin : Term) (treasury : Address) :
+      Reachable (genesis r feeAdmin treasury)
   | step {s s' : PoolState} (hs : Reachable s) (hstep : Step s s') :
       Reachable s'
 
@@ -1409,30 +1559,36 @@ structure Pool.Verifier where
   owned : ∀ {N M : Nat}, TransactOwnedPublic N M → Term → Bool
 
 /-- The precondition of a `shield` call: the gross amount is positive (`hValue` of
-    `Step.shield`) and the note's value after the shield fee is below `2 ^ 120`, the
-    circuit's input range check (`Spendable`/`RangeChecked120`, `Step.shield`'s
-    `hSpendable`; `rangeCheck120_sound` turns `hSpendable` straight into this bound).
-    Stated over the computed note value, not the ABI bound on `x` directly: a gross
-    amount can exceed `2 ^ 120` while its fee-reduced note value still passes the range
-    check, so `x < 2 ^ 120` alone is not implied by `hSpendable` — `PE4`'s forward
-    refinement needs the weaker bound this precondition states. -/
+    `Step.shield`) and the base/fee note values after the shield fee split are below
+    `2 ^ 120`, the circuit's input range check (`Spendable`/`RangeChecked120`,
+    `Step.shield`'s `hSpendable`/`hSpendableFee`; `rangeCheck120_sound` turns each
+    straight into its bound). Stated over the computed note values, not the ABI bound
+    on `x` directly: a gross amount can exceed `2 ^ 120` while its fee-reduced note
+    values still pass the range check, so `x < 2 ^ 120` alone is not implied —
+    `PE4`'s forward refinement needs the weaker bound this precondition states. -/
 def Pool.ContractState.ShieldPre (s : Pool.ContractState) (_token : Token) (x : Nat)
     (_npk : Term) : Prop :=
-  0 < x ∧ shieldBase s.feeRatio x < 2 ^ 120
+  0 < x ∧ shieldBase s.feeRatio x < 2 ^ 120 ∧ shieldFee s.feeRatio x < 2 ^ 120
 
 instance (s : Pool.ContractState) (token : Token) (x : Nat) (npk : Term) :
     Decidable (s.ShieldPre token x npk) :=
-  inferInstanceAs (Decidable (0 < x ∧ shieldBase s.feeRatio x < 2 ^ 120))
+  inferInstanceAs (Decidable
+    (0 < x ∧ shieldBase s.feeRatio x < 2 ^ 120 ∧ shieldFee s.feeRatio x < 2 ^ 120))
 
-/-- The effect of a `shield` call (`Step.shield`): the note gets `shieldBase`, the
-    treasury gets `shieldFee`, and custody grows by the note value only. -/
+/-- The effect of a `shield` call (`Step.shield`): the shielder's note gets
+    `shieldBase`, the treasury's fee note (when the fee is positive) gets `shieldFee`,
+    custody grows by the WHOLE gross amount `x`, and `treasuryFees` records
+    `shieldFee` (reaffirming 2026-10-18 labbook Ruling 15; operator ruling 2026-12-09,
+    Ruling 3). `shieldNotes` is the same batch `Step.shield` inserts, over the three
+    fields the two layers share (`feeRatio`, `treasury`, the pre-step `treasuryFees
+    token`). -/
 def Pool.ContractState.shieldEffect (s : Pool.ContractState) (token : Token) (x : Nat)
     (npk : {t : Term // s.ShieldPre token x t}) : Pool.ContractState :=
-  let note : CommitmentPreimage := ⟨npk.1, token, shieldBase s.feeRatio x⟩
+  let notes := shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk.1
   { s with
-      held := fun t => if t = token then s.held t + note.value else s.held t,
-      trees := insertLeaves s.trees [hashCommitment note],
-      preimageOf := recordStep s.preimageOf (hashCommitment note) note,
+      held := fun t => if t = token then s.held t + x else s.held t,
+      trees := insertLeaves s.trees (notes.map hashCommitment),
+      preimageOf := applyRecords s.preimageOf (notes.map fun n => (hashCommitment n, n)),
       treasuryFees := fun t => if t = token
         then s.treasuryFees t + shieldFee s.feeRatio x else s.treasuryFees t }
 

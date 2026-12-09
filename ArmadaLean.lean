@@ -28,6 +28,7 @@ import ArmadaLean.HubCustodian
 import ArmadaLean.Nitro.Address
 import ArmadaLean.Nitro.Outcome
 import ArmadaLean.Nitro.Channel
+import ArmadaLean.Nitro.ConsensusApp
 import ArmadaLean.Nitro.Adjudicator
 import ArmadaLean.Nitro.Strategy
 import ArmadaLean.Nitro.Reachable

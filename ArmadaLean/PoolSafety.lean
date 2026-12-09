@@ -22,7 +22,7 @@ namespace ArmadaLean
 def HeldInvariant (s : PoolState) : Prop :=
   ∀ t, s.held t = listSum ((s.live t).map (fun p => p.2.value))
 
-theorem genesis_invariant (r : FeeRatio) (feeAdmin treasury : Term) :
+theorem genesis_invariant (r : FeeRatio) (feeAdmin : Term) (treasury : Address) :
     HeldInvariant (genesis r feeAdmin treasury) := by
   intro t
   (simp? [genesis, listSum] says simp only [genesis, List.map_nil, listSum])
@@ -123,12 +123,17 @@ theorem step_preserves_invariant {s s' : PoolState} (hinv : HeldInvariant s)
     (hstep : Step s s') : HeldInvariant s' := by
   cases hstep with
   | setFeeRatio => exact hinv
-  | shield token x npk hValue hSpendable =>
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
     intro t
     by_cases ht : t = token
     · simp only [ht, if_pos]
       have hinv_t := hinv token
-      simp only [List.map_cons, listSum]
+      have hsum : listSum (notes.map CommitmentPreimage.value) = x := by
+        rw [hNotes]; exact shieldNotes_sum s.feeRatio s.treasury (s.treasuryFees token) token x npk
+      have hpos := withTreePositionsFrom_map CommitmentPreimage.value
+        (insertTree s.trees notes.length) (insertStart s.trees notes.length) notes
+      simp only [List.map_append, listSum_append]
+      rw [hpos]
       omega
     · simp only [if_neg ht]
       exact hinv t
@@ -312,7 +317,7 @@ theorem spent_monotone {s s' : PoolState} (hstep : Step s s') (tn : Nat) :
     ∀ n ∈ s.spent tn, n ∈ s'.spent tn := by
   cases hstep with
   | setFeeRatio => exact fun n hn => hn
-  | shield token x npk hValue hSpendable =>
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
     exact fun n hn => hn
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
       openings hRoot hRemove hNullify hRecords =>
@@ -451,39 +456,47 @@ theorem transact_unshield_exact {s : PoolState} (caller : Term) {N M : Nat}
   omega
 
 /--
-**A shield of the gross amount `x` creates exactly one note of `shieldBase r x`, at a
-fresh position, and pays `shieldFee r x` to the treasury.** `r` is the deployment fee
-rate `s.feeRatio`. By `Step.shield`'s construction: some tree `tn` and position `pos`
-had no leaf before the step (`(s.leavesAt' tn)[pos]? = none`) and hold the new note's
-commitment after it; the live set of the shielded token gains exactly the entry
-`((tn, pos), ⟨npk, token, shieldBase r x⟩)`; the pool's custody of that token rises by
-exactly `shieldBase r x`; the treasury's fees of that token rise by exactly
-`shieldFee r x`; the two parts add up to `x` (`fee_conservation`); nothing changes for
-any other token; no second ("fee") note is created. Contract: `_validateCommitmentPreimage`
+**A shield of the gross amount `x` creates exactly the batch `shieldNotes` computes,**
+at a fresh run of positions, and pays `shieldFee r x` to the treasury
+(reaffirming 2026-10-18 labbook Ruling 15; operator ruling 2026-12-09, Ruling 3:
+shield fees are shielded, not paid out as a plain transfer). `r` is the deployment
+fee rate `s.feeRatio`. By `Step.shield`'s construction: some tree `tn` and a run of
+positions starting at `pos` had no leaf before the step (`(s.leavesAt' tn)[pos]? =
+none`); the live set of the shielded token gains exactly the batch `shieldNotes`
+computes, tagged with those positions; the pool's custody of that token rises by the
+WHOLE gross amount `x`; the treasury's fees of that token rise by exactly
+`shieldFee r x`; the batch's own values sum to `x` (`shieldNotes_sum`); nothing
+changes for any other token. Contract: `_validateCommitmentPreimage`
 (ShieldModule.sol:244), `_transferTokenIn` (ShieldModule.sol:324-340), `_getFee`
 (ShieldModule.sol:353-371), insertion (ShieldModule.sol:79-83). No capacity hypothesis:
 a full tree rolls over (`insertLeaves`). S-RG, "RAILGUN Core System & Protocol": "Then
 the smart contract transfers tokens from the user wallet to itself, if a deposit amount
 is specified ... The hashes of the output UTXOs are then added to the Merkle tree." -/
 theorem shield_creates_exactly {s : PoolState} (token : Token) (x : Nat) (npk : Term)
-    (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.feeRatio x)) :
+    (hValue : 0 < x) (hSpendable : ShieldSpendable s.feeRatio x) :
     ∃ s', Step s s' ∧ ∃ tn pos : Nat,
       (s.leavesAt' tn)[pos]? = none ∧
-      (s'.leavesAt' tn)[pos]? = some (hashCommitment ⟨npk, token, shieldBase s.feeRatio x⟩) ∧
       s'.live token =
-        ((tn, pos), (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)) :: s.live token ∧
-      s'.held token = s.held token + shieldBase s.feeRatio x ∧
+        withTreePositionsFrom tn pos
+          (shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk) ++ s.live token ∧
+      s'.held token = s.held token + x ∧
       s'.treasuryFees token = s.treasuryFees token + shieldFee s.feeRatio x ∧
-      shieldBase s.feeRatio x + shieldFee s.feeRatio x = x ∧
+      listSum ((shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk).map
+        CommitmentPreimage.value) = x ∧
       (∀ t, t ≠ token → s'.live t = s.live t ∧ s'.held t = s.held t ∧
         s'.treasuryFees t = s.treasuryFees t) := by
-  refine ⟨_, Step.shield token x npk hValue hSpendable, insertTree s.trees 1,
-    insertStart s.trees 1, ?_, ?_, by (simp? says simp only [↓reduceIte]), by (simp? says simp only [↓reduceIte, Nat.add_left_cancel_iff]), by (simp? says simp only [↓reduceIte, Nat.add_left_cancel_iff]), fee_conservation s.feeRatio x,
-    fun t ht => ⟨by (simp? [ht] says simp only [ht, ↓reduceIte]), by (simp? [ht] says simp only [ht, ↓reduceIte]), by (simp? [ht] says simp only [ht, ↓reduceIte])⟩⟩
-  · (simp? [PoolState.leavesAt', insertStart_eq] says simp only [PoolState.leavesAt', insertStart_eq, Nat.lt_irrefl, not_false_eq_true, getElem?_neg])
-  · show (leavesAt (insertLeaves s.trees [_]) (insertTree s.trees 1))[insertStart s.trees 1]? = _
-    rw [insertLeaves_leavesAt, if_pos (by rfl), insertStart_eq]
-    (simp? says simp only [List.length_append, List.length_cons, List.length_nil, Nat.zero_add, Nat.lt_add_one, getElem?_pos, Std.le_refl, List.getElem_append_right, Nat.sub_self, List.getElem_cons_zero])
+  obtain ⟨hBase, hFee⟩ := hSpendable
+  refine ⟨_, Step.shield token x npk hValue hBase hFee
+    (shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk) rfl,
+    insertTree s.trees
+      (shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk).length,
+    insertStart s.trees
+      (shieldNotes s.feeRatio s.treasury (s.treasuryFees token) token x npk).length,
+    ?_, by simp only [↓reduceIte], by simp only [↓reduceIte], by simp only [↓reduceIte],
+    shieldNotes_sum s.feeRatio s.treasury (s.treasuryFees token) token x npk,
+    fun t ht => ⟨by simp only [ht, ↓reduceIte], by simp only [ht, ↓reduceIte],
+      by simp only [ht, ↓reduceIte]⟩⟩
+  simp only [PoolState.leavesAt', insertStart_eq, Nat.lt_irrefl, not_false_eq_true, getElem?_neg]
 
 /-! ### A transact names only a root the pool actually produced -/
 
@@ -497,9 +510,8 @@ theorem step_rootsAt_shape {s s' : PoolState} (hstep : Step s s') (tn : Nat) :
     s'.rootsAt' tn = s.rootsAt' tn ∨ ∃ r, s'.rootsAt' tn = r :: s.rootsAt' tn := by
   cases hstep with
   | setFeeRatio => exact Or.inl rfl
-  | shield token x npk hValue hSpendable =>
-    exact insertLeaves_rootsAt_shape s.trees
-      [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)] tn
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
+    exact insertLeaves_rootsAt_shape s.trees (notes.map hashCommitment) tn
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
       openings hRoot hRemove hNullify hRecords =>
     exact insertLeaves_rootsAt_shape s.trees (newNotes.map hashCommitment) tn
@@ -570,7 +582,7 @@ theorem insertLeaves_rootsOfPrefixes (trees : List TreeState) (newLeaves : List 
     rw [if_neg h]
     exact ih tn r hr
 
-theorem genesis_rootsOfPrefixes (r : FeeRatio) (feeAdmin treasury : Term) :
+theorem genesis_rootsOfPrefixes (r : FeeRatio) (feeAdmin : Term) (treasury : Address) :
     RootsOfPrefixes (genesis r feeAdmin treasury) := by
   refine ⟨fun tn root hr => ?_⟩
   cases tn with
@@ -604,7 +616,9 @@ theorem step_preimageOf_consistent {s s' : PoolState} (hstep : Step s s')
     (h : RegistryConsistent s.preimageOf) : RegistryConsistent s'.preimageOf := by
   cases hstep with
   | setFeeRatio => exact h
-  | shield => exact recordStep_preserves_consistency h
+  | shield token x npk hValue hSpendable hSpendableFee _notes _hNotes =>
+    exact applyRecords_preserves_consistency h (fun cp hcp => by
+      obtain ⟨n, _, rfl⟩ := List.mem_map.mp hcp; rfl)
   | transact _ _ _ _ _ _ hC _ _ _ _ _ _ _ _ _ _ _ hRecords =>
     exact applyRecords_preserves_consistency h fun cp hcp => transactOutputRecords_valid hC cp (hRecords.subset hcp)
   | transactOwned _ _ _ _ _ hC => exact applyRecords_preserves_consistency h (ownedOutputRecords_valid hC)
@@ -787,9 +801,10 @@ theorem transact_spend_can_happen {N M : Nat} (hComplete : TransactProofComplete
     SNARK. No pause and no capacity gate: a full tree rolls over to a new one. -/
 theorem shield_can_happen (s : ReachableState Pool.machine) (token : Token)
     (x : Nat) (npk : Term)
-    (hValue : 0 < x) (hSpendable : Spendable (shieldBase s.state.feeRatio x)) :
+    (hValue : 0 < x) (hSpendable : ShieldSpendable s.state.feeRatio x) :
     ∃ s', Step s.state s' := obtain_reach% ⟨s, _hr⟩ := s;
-  let H := shield_creates_exactly token x npk hValue hSpendable; ⟨H.choose, H.choose_spec.1⟩
+  let H := shield_creates_exactly token x npk hValue hSpendable;
+  ⟨H.choose, H.choose_spec.1⟩
 
 /-- **Can happen: the fee admin changes the fee rate.** From every reachable state, the
     fee admin's setter call with any rate `r` is a step to a state with fee rate `r`
@@ -1019,9 +1034,8 @@ theorem step_leavesAt_rootsAt_matches {s s' : PoolState} (hstep : Step s s') (tn
       s'.rootsAt' tn = treeRoot TreeDepth (s'.leavesAt' tn) :: s.rootsAt' tn := by
   cases hstep with
   | setFeeRatio => exact Or.inl ⟨rfl, rfl⟩
-  | shield token x npk hValue hSpendable =>
-    exact insertLeaves_rootsAt_matches_leavesAt s.trees
-      [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)] tn
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
+    exact insertLeaves_rootsAt_matches_leavesAt s.trees (notes.map hashCommitment) tn
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
       openings hRoot hRemove hNullify hRecords =>
     exact insertLeaves_rootsAt_matches_leavesAt s.trees
@@ -1059,10 +1073,11 @@ theorem step_leavesAt_capacity_preserved {s s' : PoolState} (hstep : Step s s')
     (s'.leavesAt' tn).length ≤ 2 ^ TreeDepth := by
   cases hstep with
   | setFeeRatio => exact hOldCap tn
-  | shield token x npk hValue hSpendable =>
-    exact insertLeaves_leavesAt_capacity s.trees
-      [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)] tn
-      (by (simp? says simp only [List.length_cons, List.length_nil, Nat.zero_add]); unfold TreeDepth; omega) hOldCap
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
+    have hlen : notes.length ≤ 2 := by
+      rw [hNotes]; exact shieldNotes_length_le s.feeRatio s.treasury (s.treasuryFees token) token x npk
+    exact insertLeaves_leavesAt_capacity s.trees (notes.map hashCommitment) tn
+      (by simp only [List.length_map]; unfold TreeDepth; omega) hOldCap
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
       openings hRoot hRemove hNullify hRecords =>
     have hlen : newNotes.length ≤ 4 := Nat.le_trans (unshieldRefines_length_le hOutputs) hM
@@ -1148,7 +1163,7 @@ theorem step_leavesAt_stable {s s' : PoolState} (hstep : Step s s') (tn pos : Na
     · rw [if_neg h]
   cases hstep with
   | setFeeRatio => exact ⟨hpos, rfl⟩
-  | shield token x npk hValue hSpendable => exact key _
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes => exact key _
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
       openings hRoot hRemove hNullify hRecords => exact key _
   | transactOwned w pub bp hN hM hC caller hCaller hBound hAdapt hNoUnshield rest spent'
@@ -1247,7 +1262,7 @@ def LiveSpentInvariant (s : PoolState) : Prop :=
   (∀ t tn pos pre, ((tn, pos), pre) ∈ s.live t → ∀ nk, nullifier nk pos ∉ s.spent tn) ∧
   (∀ t, (s.live t).Nodup)
 
-theorem genesis_live_spent_invariant (r : FeeRatio) (feeAdmin treasury : Term) :
+theorem genesis_live_spent_invariant (r : FeeRatio) (feeAdmin : Term) (treasury : Address) :
     LiveSpentInvariant (genesis r feeAdmin treasury) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> intro <;> simp [genesis]
 
@@ -1257,24 +1272,25 @@ theorem step_preserves_live_spent_invariant {s s' : PoolState} (ih : LiveSpentIn
   simp only [PoolState.leavesAt'] at ih1 ih3
   cases hstep with
   | setFeeRatio => exact ⟨ih1, ih2, ih3, ih4, ih5⟩
-  | shield token x npk hValue hSpendable =>
-    have hpos0eq := insertStart_eq s.trees 1
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
+    have hpos0eq := insertStart_eq s.trees notes.length
     have hlenge := fun tn => insertLeaves_leavesAt_length_ge s.trees
-      [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)] tn
-    have htarget := insertLeaves_target_length s.trees
-      [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)]
+      (notes.map hashCommitment) tn
+    have htarget := insertLeaves_target_length s.trees (notes.map hashCommitment)
+    simp only [List.length_map] at htarget
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> dsimp only [PoolState.leavesAt']
     · intro t tn pos pre hmem
       by_cases ht : t = token
       · subst t
         simp only at hmem
-        rcases List.eq_or_mem_of_mem_cons hmem with heq | hmem
-        · injection heq with h1 h2
-          injection h1 with h1a h1b
-          rw [h1a, h1b]
-          simp only [List.length_singleton] at htarget
+        rcases List.mem_append.mp hmem with hnew | hold
+        · have htn := withTreePositionsFrom_treeNumber _ _ _ _ hnew
+          simp only at htn
+          have hlt := withTreePositionsFrom_pos_lt _ _ _ _ hnew
+          simp only at hlt
+          rw [htn]
           omega
-        · have hlt := ih1 token tn pos pre hmem
+        · have hlt := ih1 token tn pos pre hold
           have hle := hlenge tn
           omega
       · simp only [if_neg ht] at hmem
@@ -1285,44 +1301,52 @@ theorem step_preserves_live_spent_invariant {s s' : PoolState} (ih : LiveSpentIn
       by_cases ht : t = token <;> by_cases ht' : t' = token
       · subst t; subst t'
         simp only at hmem hmem'
-        rcases List.eq_or_mem_of_mem_cons hmem with heq | hmem <;>
-          rcases List.eq_or_mem_of_mem_cons hmem' with heq' | hmem'
-        · exact ⟨rfl, (congrArg Prod.snd heq).trans (congrArg Prod.snd heq').symm⟩
+        rcases List.mem_append.mp hmem with hnew | hold <;>
+          rcases List.mem_append.mp hmem' with hnew' | hold'
+        · exact ⟨rfl, withTreePositionsFrom_unique _ _ _ _ _ hnew hnew' rfl⟩
         · exfalso
-          injection heq with h1 _
-          injection h1 with h1a h1b
-          have hlt := ih1 token tn pos pre' hmem'
-          rw [h1a, h1b, ← hpos0eq] at hlt
+          have htn := withTreePositionsFrom_treeNumber _ _ _ _ hnew
+          simp only at htn
+          have hge := withTreePositionsFrom_pos_ge _ _ _ _ hnew
+          simp only at hge
+          have hlt := ih1 token tn pos pre' hold'
+          rw [htn, ← hpos0eq] at hlt
           omega
         · exfalso
-          injection heq' with h1 _
-          injection h1 with h1a h1b
-          have hlt := ih1 token tn pos pre hmem
-          rw [h1a, h1b, ← hpos0eq] at hlt
+          have htn := withTreePositionsFrom_treeNumber _ _ _ _ hnew'
+          simp only at htn
+          have hge := withTreePositionsFrom_pos_ge _ _ _ _ hnew'
+          simp only at hge
+          have hlt := ih1 token tn pos pre hold
+          rw [htn, ← hpos0eq] at hlt
           omega
-        · exact ih2 token token tn pos pre pre' hmem hmem'
+        · exact ih2 token token tn pos pre pre' hold hold'
       · subst t
         simp only at hmem
         simp only [if_neg ht'] at hmem'
-        rcases List.eq_or_mem_of_mem_cons hmem with heq | hmem
+        rcases List.mem_append.mp hmem with hnew | hold
         · exfalso
-          injection heq with h1 _
-          injection h1 with h1a h1b
+          have htn := withTreePositionsFrom_treeNumber _ _ _ _ hnew
+          simp only at htn
+          have hge := withTreePositionsFrom_pos_ge _ _ _ _ hnew
+          simp only at hge
           have hlt := ih1 t' tn pos pre' hmem'
-          rw [h1a, h1b, ← hpos0eq] at hlt
+          rw [htn, ← hpos0eq] at hlt
           omega
-        · exact ih2 token t' tn pos pre pre' hmem hmem'
+        · exact ih2 token t' tn pos pre pre' hold hmem'
       · subst t'
         simp only at hmem'
         simp only [if_neg ht] at hmem
-        rcases List.eq_or_mem_of_mem_cons hmem' with heq' | hmem'
+        rcases List.mem_append.mp hmem' with hnew' | hold'
         · exfalso
-          injection heq' with h1 _
-          injection h1 with h1a h1b
+          have htn := withTreePositionsFrom_treeNumber _ _ _ _ hnew'
+          simp only at htn
+          have hge := withTreePositionsFrom_pos_ge _ _ _ _ hnew'
+          simp only at hge
           have hlt := ih1 t tn pos pre hmem
-          rw [h1a, h1b, ← hpos0eq] at hlt
+          rw [htn, ← hpos0eq] at hlt
           omega
-        · exact ih2 t token tn pos pre pre' hmem hmem'
+        · exact ih2 t token tn pos pre pre' hmem hold'
       · simp only [if_neg ht] at hmem
         simp only [if_neg ht'] at hmem'
         exact ih2 t t' tn pos pre pre' hmem hmem'
@@ -1334,26 +1358,30 @@ theorem step_preserves_live_spent_invariant {s s' : PoolState} (ih : LiveSpentIn
       by_cases ht : t = token
       · subst t
         simp only at hmem
-        rcases List.eq_or_mem_of_mem_cons hmem with heq | hmem
-        · injection heq with h1 _
-          injection h1 with h1a h1b
+        rcases List.mem_append.mp hmem with hnew | hold
+        · have htn := withTreePositionsFrom_treeNumber _ _ _ _ hnew
+          simp only at htn
+          have hge := withTreePositionsFrom_pos_ge _ _ _ _ hnew
+          simp only at hge
           intro hcon
           have hlt := ih3 tn pos nk hcon
-          rw [h1a, h1b, ← hpos0eq] at hlt
+          rw [htn, ← hpos0eq] at hlt
           omega
-        · exact ih4 token tn pos pre hmem nk
+        · exact ih4 token tn pos pre hold nk
       · simp only [if_neg ht] at hmem
         exact ih4 t tn pos pre hmem nk
     · intro t
       by_cases ht : t = token
       · subst t
         simp only [if_true]
-        rw [List.nodup_cons]
-        refine ⟨?_, ih5 token⟩
-        intro hmem
-        have hlt := ih1 token (insertTree s.trees 1) (insertStart s.trees 1)
-          (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage) hmem
-        rw [← hpos0eq] at hlt
+        rw [List.nodup_append]
+        refine ⟨withTreePositionsFrom_nodup _ _ _, ih5 token, ?_⟩
+        intro a ha b hb heq
+        subst heq
+        have htn := withTreePositionsFrom_treeNumber _ _ _ _ ha
+        have hge := withTreePositionsFrom_pos_ge _ _ _ _ ha
+        have hlt := ih1 token a.1.1 a.1.2 a.2 hb
+        rw [htn, ← hpos0eq] at hlt
         omega
       · simp only [if_neg ht]
         exact ih5 t
@@ -1853,34 +1881,39 @@ theorem step_live_leaf_matches {s s' : PoolState} (hstep : Step s s')
       (s'.leavesAt' tn).getD pos emptyLeaf = hashCommitment pre := by
   cases hstep with
   | setFeeRatio => exact ihmatch
-  | shield token x npk hValue hSpendable =>
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
     intro t tn pos pre hmem
+    have hlenEq : (notes.map hashCommitment).length = notes.length := by
+      simp only [List.length_map]
     by_cases ht : t = token
     · subst t
       simp only at hmem
-      rcases List.eq_or_mem_of_mem_cons hmem with heq | hmem
-      · obtain ⟨base, hbaselen, hbase⟩ := (by have hAlias := insertLeaves_leavesAt_new_matches s.trees [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)]; rewrite [← (show (insertTree s.trees 1) = (insertTree s.trees ([hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)]).length) from rfl)] at hAlias; exact hAlias)
-        injection heq with h1 h2
-        injection h1 with h1a h1b
-        simp only [List.length_singleton] at hbaselen
-        rw [h1a, h1b, h2]
+      rcases List.mem_append.mp hmem with hnew | hold
+      · have htn : insertTree s.trees notes.length =
+            insertTree s.trees (notes.map hashCommitment).length := by
+          rw [hlenEq]
+        obtain ⟨base, hbaselen, hbase⟩ := insertLeaves_leavesAt_new_matches s.trees
+          (notes.map hashCommitment)
+        rw [← htn] at hbase
+        rw [hlenEq] at hbaselen
+        have htn' := withTreePositionsFrom_treeNumber _ _ _ _ hnew
+        simp only at htn'
+        have hleaf := withTreePositionsFrom_leaf_matches hashCommitment base
+          (insertTree s.trees notes.length) notes emptyLeaf
+          ((tn, pos), pre) (hbaselen ▸ hnew)
         dsimp only [PoolState.leavesAt']
-        rw [hbase, ← hbaselen]
-        exact List.getD_concat_length base _ _
-      · have hmatch := ihmatch token tn pos pre hmem
-        have hr := ihrange token tn pos pre hmem
+        rw [htn', hbase]
+        exact hleaf
+      · have hmatch := ihmatch token tn pos pre hold
+        have hr := ihrange token tn pos pre hold
         dsimp only [PoolState.leavesAt']
-        rw [insertLeaves_leavesAt_stable s.trees
-          [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)] tn pos
-          emptyLeaf hr]
+        rw [insertLeaves_leavesAt_stable s.trees (notes.map hashCommitment) tn pos emptyLeaf hr]
         exact hmatch
     · simp only [if_neg ht] at hmem
       have hmatch := ihmatch t tn pos pre hmem
       have hr := ihrange t tn pos pre hmem
       dsimp only [PoolState.leavesAt']
-      rw [insertLeaves_leavesAt_stable s.trees
-        [hashCommitment (⟨npk, token, shieldBase s.feeRatio x⟩ : CommitmentPreimage)] tn pos
-        emptyLeaf hr]
+      rw [insertLeaves_leavesAt_stable s.trees (notes.map hashCommitment) tn pos emptyLeaf hr]
       exact hmatch
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
       openings hRoot hRemove hNullify hRecords =>
@@ -2003,7 +2036,7 @@ structure LeafLiveOrSpent (s : PoolState) : Prop where
   leaf : ∀ tn pos pre, (s.leavesAt' tn)[pos]? = some (hashCommitment pre) →
     ((tn, pos), pre) ∈ s.live pre.token ∨ ∃ nk, NoteKey pre nk ∧ nullifier nk pos ∈ s.spent tn
 
-theorem genesis_leafLiveOrSpent (r : FeeRatio) (feeAdmin treasury : Term) :
+theorem genesis_leafLiveOrSpent (r : FeeRatio) (feeAdmin : Term) (treasury : Address) :
     LeafLiveOrSpent (genesis r feeAdmin treasury) := by
   refine ⟨fun tn pos pre h => ?_⟩
   cases tn with
@@ -2111,17 +2144,18 @@ theorem step_preserves_leafLiveOrSpent {s s' : PoolState} (ih : LeafLiveOrSpent 
     (hstep : Step s s') : LeafLiveOrSpent s' := by
   cases hstep with
   | setFeeRatio => exact ⟨ih.leaf⟩
-  | shield token x npk hValue hSpendable =>
-    refine spendShape_preserves_leafLiveOrSpent ih token [⟨npk, token, shieldBase s.feeRatio x⟩]
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
+    refine spendShape_preserves_leafLiveOrSpent ih token notes
       0 [] (s.live token) [] (s.spent 0) ⟨rfl, rfl, fun e he => absurd he List.not_mem_nil,
-      fun n hn => by rw [List.mem_singleton] at hn; subst hn; rfl, ?_, ?_, rfl⟩
+      ?_, ?_, ?_, rfl⟩
+    · rw [hNotes]
+      exact fun n hn => (shieldNotes_mem hSpendable hSpendableFee n hn).2
     · intro t
       dsimp only
       by_cases ht : t = token
-      · subst ht
-        rw [if_pos rfl, if_pos rfl]
-        rfl
-      · rw [if_neg ht, if_neg ht]
+      · subst t
+        simp only [↓reduceIte]
+      · simp only [if_neg ht]
     · intro n
       dsimp only
       by_cases hn : n = 0
@@ -2171,7 +2205,7 @@ theorem leaf_live_or_spent (s : ReachableState Pool.machine) : LeafLiveOrSpent s
 def LiveValuesSpendable (s : PoolState) : Prop :=
   ∀ t p, p ∈ s.live t → Spendable p.2.value
 
-theorem genesis_live_values_spendable (r : FeeRatio) (feeAdmin treasury : Term) :
+theorem genesis_live_values_spendable (r : FeeRatio) (feeAdmin : Term) (treasury : Address) :
     LiveValuesSpendable (genesis r feeAdmin treasury) := by
   intro t p hp
   (simp? [genesis] at hp says simp only [genesis, List.not_mem_nil] at hp)
@@ -2180,15 +2214,16 @@ theorem step_preserves_live_values_spendable {s s' : PoolState} (ih : LiveValues
     (hstep : Step s s') : LiveValuesSpendable s' := by
   cases hstep with
   | setFeeRatio => exact ih
-  | shield token x npk hValue hSpendable =>
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
     intro t p hp
     by_cases ht : t = token
     · subst t
       simp only at hp
-      rcases List.eq_or_mem_of_mem_cons hp with heq | hp
-      · rw [heq]
-        exact hSpendable
-      · exact ih token p hp
+      rcases List.mem_append.mp hp with hnew | hold
+      · have hsnd : p.2 ∈ notes := withTreePositionsFrom_snd_mem _ _ _ _ hnew
+        rw [hNotes] at hsnd
+        exact (shieldNotes_mem hSpendable hSpendableFee p.2 hsnd).1
+      · exact ih token p hold
     · simp only [if_neg ht] at hp
       exact ih t p hp
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
@@ -2410,14 +2445,16 @@ theorem step_preserves_live_token {s s' : PoolState}
     ∀ t p, p ∈ s'.live t → p.2.token = t := by
   cases hstep with
   | setFeeRatio => exact ih
-  | shield token x npk' hValue hSpendable =>
+  | shield token x npk' hValue hSpendable hSpendableFee notes hNotes =>
     intro t p hp
     by_cases ht : t = token
     · subst t
       simp only at hp
-      rcases List.eq_or_mem_of_mem_cons hp with heq | hp
-      · subst heq; rfl
-      · exact ih token p hp
+      rcases List.mem_append.mp hp with hnew | hold
+      · have hsnd : p.2 ∈ notes := withTreePositionsFrom_snd_mem _ _ _ _ hnew
+        rw [hNotes] at hsnd
+        exact (shieldNotes_mem hSpendable hSpendableFee p.2 hsnd).2
+      · exact ih token p hold
     · simp only [if_neg ht] at hp
       exact ih t p hp
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent' records
@@ -2663,12 +2700,15 @@ theorem Pool.apply_forward_refinement (verify : Pool.Verifier) (hReal : verify.R
     (rs : ReachableState Pool.machine) {s' : PoolState} (h : Step rs.state s') :
     ∃ c : Pool.Call, Pool.apply verify rs.state.contract c = some s'.contract := by
   cases h with
-  | shield token x npk hValue hSpendable =>
+  | shield token x npk hValue hSpendable hSpendableFee notes hNotes =>
     refine ⟨.shield token x npk, ?_⟩
     have hPre : rs.state.contract.ShieldPre token x npk :=
-      ⟨hValue, rangeCheck120_sound _ hSpendable⟩
+      ⟨hValue, rangeCheck120_sound _ hSpendable, rangeCheck120_sound _ hSpendableFee⟩
     rw [Pool.apply_shield_equation, dif_pos hPre]
-    rfl
+    congr 1
+    unfold Pool.ContractState.shieldEffect PoolState.contract
+    unfold ShieldNotesRefine at hNotes
+    rw [hNotes]
   | transact caller w pub bp hN hM hC hBound hAdapt newNotes hOutputs rest spent'
       records openings hRoot hRemove hNullify hRecords =>
     obtain ⟨proof, hproof⟩ := (hReal.transact pub).mp (hT.complete hC)
@@ -2962,8 +3002,11 @@ theorem Pool.apply_backward_refinement (verify : Pool.Verifier) (hReal : verify.
     rw [Pool.apply_shield_equation] at h
     by_cases hPre : s.state.contract.ShieldPre token x npk
     · rw [dif_pos hPre] at h
-      obtain ⟨hValue, hBound⟩ := hPre
-      refine ⟨_, Step.shield token x npk hValue (spendable_of_lt hBound), ?_⟩
+      obtain ⟨hValue, hBound, hBoundFee⟩ := hPre
+      refine ⟨_, Step.shield token x npk hValue (spendable_of_lt hBound)
+        (spendable_of_lt hBoundFee)
+        (shieldNotes s.state.feeRatio s.state.treasury (s.state.treasuryFees token) token x npk)
+        rfl, ?_⟩
       rw [← Option.some.inj h]
       rfl
     · rw [dif_neg hPre] at h
@@ -3132,7 +3175,8 @@ base case is `genesis`'s own reachability (`Reachable.genesis`).
 Source: docs/pool-executable.md rule PE7 (operator ruling 2026-11-09). -/
 theorem Pool.apply_backward_refinement_run (verify : Pool.Verifier) (hReal : verify.Realizes)
     (hTS : TransactProofSoundness) (hOS : OwnedProofSoundness)
-    (r : FeeRatio) (feeAdmin treasury : Term) (cs : List Pool.Call) {t : Pool.ContractState}
+    (r : FeeRatio) (feeAdmin : Term) (treasury : Address) (cs : List Pool.Call)
+    {t : Pool.ContractState}
     (h : Pool.applyRun verify (genesis r feeAdmin treasury).contract cs = some t) :
     ∃ s : PoolState, Reachable s ∧ s.contract = t :=
   Pool.applyRun_reaches_contract verify hReal hTS hOS cs

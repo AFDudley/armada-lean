@@ -41,8 +41,10 @@ def ownerA : Term := Term.val ownerAddr
 /-- The fee-admin address of every fixture below. -/
 def feeAdmin0 : Term := Term.keccak [Term.val 7]
 
-/-- The treasury address of every fixture below. -/
-def treasury0 : Term := Term.keccak [Term.val 8]
+/-- The treasury address of every fixture below: a 160-bit `Address` (operator ruling
+    2026-11-06, refined 2026-12-09 so a shield's fee note can name it as an
+    `ownerField`, `Step.shield`'s `shieldFeeNpk`). -/
+def treasury0 : Address := ⟨8, by decide⟩
 
 /-- The genesis state, with `r0`'s fee rate, fee admin `feeAdmin0` and treasury
     `treasury0`. -/
@@ -107,8 +109,8 @@ theorem spend_live_exact.nonvacuity :
 /-- `Spec.shield_creates_exactly`. -/
 theorem shield_creates_exactly.nonvacuity :
     ∃ (s : PoolState) (token : Token) (x : Nat) (npkT : Term),
-      0 < x ∧ Spendable (shieldBase s.feeRatio x) :=
-  ⟨g0, tok0, 5, npk ownerA 2, by decide, spendable_of_lt (by decide)⟩
+      0 < x ∧ ShieldSpendable s.feeRatio x :=
+  ⟨g0, tok0, 5, npk ownerA 2, by decide, spendable_of_lt (by decide), spendable_of_lt (by decide)⟩
 
 /-- `Spec.transact_root_was_produced`. -/
 theorem transact_root_was_produced.nonvacuity :
@@ -203,23 +205,27 @@ def note0 : CommitmentPreimage := ⟨npk0, tok0, 5⟩
 theorem hValue0 : (0 : Nat) < 5 := by decide
 theorem hSpendable0 : Spendable (shieldBase r0 5) :=
   spendable_of_lt (show shieldBase r0 5 < 2 ^ 120 by decide)
+theorem hSpendableFee0 : Spendable (shieldFee r0 5) :=
+  spendable_of_lt (show shieldFee r0 5 < 2 ^ 120 by decide)
 
 /-- `g0` after one shield of `note0`: the destination state of
-    `Step.shield tok0 5 npk0 hValue0 hSpendable0`, written out so later lemmas can
-    unfold it by `decide`. -/
+    `Step.shield tok0 5 npk0 hValue0 hSpendable0 hSpendableFee0`, written out so later
+    lemmas can unfold it by `decide`. `r0`'s zero fee rate makes `shieldNotes`'s batch
+    the base note alone (`docs/process.md` 1.3: no zero-value fee note). -/
 def s1 : PoolState :=
   let note : CommitmentPreimage := ⟨npk0, tok0, shieldBase r0 5⟩
   let tn := insertTree g0.trees 1
   let pos := insertStart g0.trees 1
   { g0 with
       live := fun t => if t = tok0 then ((tn, pos), note) :: g0.live t else g0.live t,
-      held := fun t => if t = tok0 then g0.held t + note.value else g0.held t,
+      held := fun t => if t = tok0 then g0.held t + 5 else g0.held t,
       trees := insertLeaves g0.trees [hashCommitment note],
       preimageOf := recordStep g0.preimageOf (hashCommitment note) note,
       treasuryFees := fun t => if t = tok0
         then g0.treasuryFees t + shieldFee r0 5 else g0.treasuryFees t }
 
-theorem g0_to_s1 : Step g0 s1 := Step.shield tok0 5 npk0 hValue0 hSpendable0
+theorem g0_to_s1 : Step g0 s1 :=
+  Step.shield tok0 5 npk0 hValue0 hSpendable0 hSpendableFee0 [note0] rfl
 theorem s1_reach : Reachable s1 := g0_reach.step g0_to_s1
 
 theorem s1_live_tok0 : s1.live tok0 = [((0, 0), note0)] := by decide
@@ -247,8 +253,8 @@ theorem leaf_has_merkle_witness.nonvacuity :
 /-- `Spec.shield_can_happen`. -/
 theorem shield_can_happen.nonvacuity :
     ∃ (s : PoolState) (token : Token) (x : Nat) (npkT : Term),
-      Reachable s ∧ 0 < x ∧ Spendable (shieldBase s.feeRatio x) :=
-  ⟨g0, tok0, 5, npk0, g0_reach, hValue0, hSpendable0⟩
+      Reachable s ∧ 0 < x ∧ ShieldSpendable s.feeRatio x :=
+  ⟨g0, tok0, 5, npk0, g0_reach, hValue0, hSpendable0, hSpendableFee0⟩
 
 /-- `Spec.spent_monotone`. -/
 theorem spent_monotone.nonvacuity : ∃ (s s' : PoolState), Step s s' := ⟨g0, s1, g0_to_s1⟩
@@ -261,22 +267,25 @@ def noteOwned : CommitmentPreimage := ⟨npk ownerA 7, tok0, 6⟩
 theorem hValue1 : (0 : Nat) < 6 := by decide
 theorem hSpendable1 : Spendable (shieldBase r0 6) :=
   spendable_of_lt (show shieldBase r0 6 < 2 ^ 120 by decide)
+theorem hSpendableFee1 : Spendable (shieldFee r0 6) :=
+  spendable_of_lt (show shieldFee r0 6 < 2 ^ 120 by decide)
 
 /-- `s1` after one shield of `noteOwned`: the destination of
-    `Step.shield tok0 6 (npk ownerA 7) hValue1 hSpendable1`. -/
+    `Step.shield tok0 6 (npk ownerA 7) hValue1 hSpendable1 hSpendableFee1`. -/
 def s2 : PoolState :=
   let note : CommitmentPreimage := ⟨npk ownerA 7, tok0, shieldBase r0 6⟩
   let tn := insertTree s1.trees 1
   let pos := insertStart s1.trees 1
   { s1 with
       live := fun t => if t = tok0 then ((tn, pos), note) :: s1.live t else s1.live t,
-      held := fun t => if t = tok0 then s1.held t + note.value else s1.held t,
+      held := fun t => if t = tok0 then s1.held t + 6 else s1.held t,
       trees := insertLeaves s1.trees [hashCommitment note],
       preimageOf := recordStep s1.preimageOf (hashCommitment note) note,
       treasuryFees := fun t => if t = tok0
         then s1.treasuryFees t + shieldFee r0 6 else s1.treasuryFees t }
 
-theorem s1_to_s2 : Step s1 s2 := Step.shield tok0 6 (npk ownerA 7) hValue1 hSpendable1
+theorem s1_to_s2 : Step s1 s2 :=
+  Step.shield tok0 6 (npk ownerA 7) hValue1 hSpendable1 hSpendableFee1 [noteOwned] rfl
 theorem s2_reach : Reachable s2 := s1_reach.step s1_to_s2
 
 theorem s2_live_tok0 : s2.live tok0 = [((0, 1), noteOwned), ((0, 0), note0)] := by decide
