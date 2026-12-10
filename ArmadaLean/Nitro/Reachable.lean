@@ -1364,7 +1364,7 @@ theorem Nitro.network_views_participant_reachable {apps : Apps E} {Ts : Threats 
             simp only [Network.land, happly, NetworkState.applyAdv_chain_none (net := n.view q) apps happly]
           | some s' =>
             simp only [Network.land, happly, NetworkState.applyAdv_chain_some (net := n.view q) apps happly]
-            (simp? [Network.view, if_neg hqp0] says simp only [Network.view])
+            (simp? [Network.view, ite_eq_right hqp0] says simp only [Network.view])
         rw [heq]
         have hUnforged : ∀ ss ∈ op.proofStates, (n.view q).Unforged ss := by
           intro ss hss

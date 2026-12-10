@@ -511,7 +511,7 @@ theorem payout_get_le_owed (held : Coins) (o : Allocation E) (d : Address E) :
   | cons e t ih =>
     rw [payout_cons, Balances.get_cons, owed_cons]
     by_cases h : e.dest = d
-    · (simp? [h] says simp only [h, ↓reduceIte, inf_le_left])
+    · (simp? [h] says simp only [h, ↓reduceIte, min_le_iff, Std.le_refl, true_or])
     · simp only [Ne.symm h, if_false, h]; exact ih _
 
 /-- When the coins held cover the total, each first entry is paid in full. -/

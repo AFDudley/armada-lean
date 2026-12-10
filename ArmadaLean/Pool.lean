@@ -817,7 +817,7 @@ theorem List.getElem?_concat_eq {α : Type} (l : List α) (x : α) (i : Nat) :
   · rw [if_neg h1, List.getElem?_append_right (by omega)]
     by_cases h2 : i = l.length
     · subst h2; (simp? says simp only [Nat.sub_self, List.length_cons, List.length_nil, Nat.zero_add, Nat.lt_add_one, getElem?_pos, List.getElem_cons_zero, ↓reduceIte])
-    · rw [if_neg h2]; (simp? says simp only [_root_.getElem?_eq_none_iff, List.length_cons, List.length_nil, Nat.zero_add, Nat.lt_one_iff]); omega
+    · rw [if_neg h2]; (simp? says simp only [getElem?_eq_none_iff, List.length_cons, List.length_nil, Nat.zero_add, Nat.lt_one_iff]); omega
 
 theorem List.getElem?_concat2_eq {α : Type} (l : List α) (x y : α) (i : Nat) :
     (l ++ [x, y])[i]? = if i < l.length then l[i]? else if i = l.length then some x
@@ -830,7 +830,7 @@ theorem List.getElem?_concat2_eq {α : Type} (l : List α) (x y : α) (i : Nat) 
     · rw [if_neg h2]
       by_cases h3 : i = l.length + 1
       · subst h3; (simp? says simp only [Nat.add_sub_cancel_left, List.length_cons, List.length_nil, Nat.zero_add, Nat.reduceAdd, Nat.lt_add_one, getElem?_pos, List.getElem_cons_succ, List.getElem_cons_zero, Nat.add_left_cancel_iff, ↓reduceIte])
-      · rw [if_neg h3]; (simp? says simp only [_root_.getElem?_eq_none_iff, List.length_cons, List.length_nil, Nat.zero_add, Nat.reduceAdd, Nat.not_lt]); omega
+      · rw [if_neg h3]; (simp? says simp only [getElem?_eq_none_iff, List.length_cons, List.length_nil, Nat.zero_add, Nat.reduceAdd, Nat.not_lt]); omega
 
 /-- **An insertion changes only the target tree, and it extends that tree.** The one
     equation every other forest lemma below follows from. A target tree that does not

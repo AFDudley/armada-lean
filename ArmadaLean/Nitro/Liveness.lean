@@ -1332,9 +1332,9 @@ theorem land_challenge_other_statusOf {apps : Apps E} {p : Participant}
   | none => (simp? says simp only [FixedPart.address_eq, Adjudicator.finalizedWith_channel, and_self])
   | some s' =>
     obtain ⟨-, rfl⟩ := Adjudicator.challenge_some h
-    exact ⟨by (simp? [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hne)] says simp only [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hne)]),
+    exact ⟨by (simp? [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hne)] says simp only [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hne)]),
       by (simp? [FixedPart.address_eq, Adjudicator.finalizedWith_channel,
-        Adjudicator.statusOf_setStatus, if_neg (Ne.symm hne)] says simp only [FixedPart.address_eq, Adjudicator.finalizedWith_channel, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hne), Adjudicator.setStatus_now])⟩
+        Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hne)] says simp only [FixedPart.address_eq, Adjudicator.finalizedWith_channel, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hne), Adjudicator.setStatus_now])⟩
 
 /-- Landing `p`'s own `challenge c [ss] ss.state` call transitions the
     PRE-land three-way invariant into the POST-land two-way invariant
@@ -4897,7 +4897,7 @@ theorem consensus_enabled_outcomes (apps : Apps E) {p : Participant} (T : Threat
     · rw [hσdef]; simp only [if_pos hn, HonestMove.Feasible_chain, Op.HonestFeasible,
         Op.proofStates, List.mem_singleton]
       intro ss' hss'; rw [hss']; exact hn
-    · rw [hσdef]; (simp? [if_neg hn, HonestMove.Feasible] says simp only [HonestMove.Feasible, if_neg hn])
+    · rw [hσdef]; (simp? [ite_eq_right hn, HonestMove.Feasible] says simp only [HonestMove.Feasible, ite_eq_right hn])
   have hbase_net : ∀ {n2' : NetworkState E p}, n2'.chain.now < net.chain.now + T.ε →
       ConsensusSafe c ss Ω1 Ω2 net n2' := by
     intro n2' hlt
@@ -7127,7 +7127,7 @@ theorem open_step {apps : Apps E} {caller : Participant} {op : Op E} {s s' : Adj
           intro hh; injection hh with hh'; exact hac hh'.symm
         refine ⟨?_, ?_⟩
         · (simpa? [FixedPart.address_eq, Adjudicator.statusOf_of_status hstat,
-            Adjudicator.statusOf_setStatus, if_neg (Ne.symm hac), hnow] using hnone says simpa only [FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_of_status hstat, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hac), hnow] using hnone)
+            Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hac), hnow] using hnone says simpa only [FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_of_status hstat, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hac), hnow] using hnone)
         · rw [hbal, Balances.get_sub, if_neg hca, Balances.get_add]
           by_cases hbc : c.address = b
           · rw [if_pos hbc]; (grind? says grind only)
@@ -7143,7 +7143,7 @@ theorem open_step {apps : Apps E} {caller : Participant} {op : Op E} {s s' : Adj
         have hbal' : s'.balances = s.balances := by rw [hsucc]; rfl
         refine ⟨?_, ?_⟩
         · (simpa? [FixedPart.address_eq, hsucc, Adjudicator.statusOf_setStatus,
-            if_neg (Ne.symm hcl)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcl), Adjudicator.setStatus_now] using hnone)
+            ite_eq_right (Ne.symm hcl)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcl), Adjudicator.setStatus_now] using hnone)
         · rw [hbal']; exact hfund0
     | challenge c' proof cand =>
       by_cases hcc : c' = c
@@ -7167,7 +7167,7 @@ theorem open_step {apps : Apps E} {caller : Participant} {op : Op E} {s s' : Adj
         obtain ⟨-, hsucc⟩ := Adjudicator.challenge_some h
         refine ⟨?_, ?_⟩
         · (simpa? [FixedPart.address_eq, hsucc, Adjudicator.statusOf_setStatus,
-            if_neg (Ne.symm hcc)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc), Adjudicator.setStatus_now] using hnone)
+            ite_eq_right (Ne.symm hcc)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc), Adjudicator.setStatus_now] using hnone)
         · have hbal' : s'.balances = s.balances := by rw [hsucc]; rfl
           rw [hbal']; exact hfund0
     | checkpoint c' proof cand =>
@@ -7182,7 +7182,7 @@ theorem open_step {apps : Apps E} {caller : Participant} {op : Op E} {s s' : Adj
       · obtain ⟨-, hsucc⟩ := Adjudicator.checkpoint_some h
         refine ⟨?_, ?_⟩
         · (simpa? [FixedPart.address_eq, hsucc, Adjudicator.statusOf_setStatus,
-            if_neg (Ne.symm hcc)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc), Adjudicator.setStatus_now] using hnone)
+            ite_eq_right (Ne.symm hcc)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc), Adjudicator.setStatus_now] using hnone)
         · have hbal' : s'.balances = s.balances := by rw [hsucc]; rfl
           rw [hbal']; exact hfund0
     | conclude c' ss' =>
@@ -7199,7 +7199,7 @@ theorem open_step {apps : Apps E} {caller : Participant} {op : Op E} {s s' : Adj
         obtain ⟨-, hsucc⟩ := Adjudicator.conclude_some h
         refine ⟨?_, ?_⟩
         · (simpa? [FixedPart.address_eq, hsucc, Adjudicator.statusOf_setStatus,
-            if_neg (Ne.symm hcc)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc), Adjudicator.setStatus_now] using hnone)
+            ite_eq_right (Ne.symm hcc)] using hnone says simpa only [hsucc, FixedPart.address_eq, Adjudicator.finalOutcome_channel, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc), Adjudicator.setStatus_now] using hnone)
         · have hbal' : s'.balances = s.balances := by rw [hsucc]; rfl
           rw [hbal']; exact hfund0
     | tick dt =>
@@ -10307,7 +10307,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
       · obtain ⟨_, _, _, _, _, _, _, _, hs, _, _, _⟩ := Adjudicator.transfer_some h
         obtain ⟨proof, cand, hsupp, hcand, hheld⟩ := hinv.1 u (by
           (simpa? [Adjudicator.statusOf_of_status hs, Adjudicator.statusOf_setStatus,
-            if_neg (Ne.symm hac)] using hu says simpa only [Adjudicator.statusOf_of_status hs, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hac)] using hu)) hune
+            ite_eq_right (Ne.symm hac)] using hu says simpa only [Adjudicator.statusOf_of_status hs, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hac)] using hu)) hune
         exact ⟨proof, cand, hsupp, hcand, fun ss hss => hmono ss (hheld ss hss)⟩
     | reclaim l v =>
       by_cases hlc : l = r.V
@@ -10323,7 +10323,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
         split at hu3 <;> cases hu3
       · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hsr, _, _⟩ := Adjudicator.reclaim_some h
         obtain ⟨proof, cand, hsupp, hcand, hheld⟩ := hinv.1 u (by
-          (simpa? [hsr, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hlc)] using hu says simpa only [hsr, FixedPart.address_eq, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hlc)] using hu)) hune
+          (simpa? [hsr, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hlc)] using hu says simpa only [hsr, FixedPart.address_eq, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hlc)] using hu)) hune
         exact ⟨proof, cand, hsupp, hcand, fun ss hss => hmono ss (hheld ss hss)⟩
     | challenge c' proof0 cand0 =>
       by_cases hcc : c' = r.V
@@ -10334,7 +10334,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
         cases hu
       · obtain ⟨-, rfl⟩ := Adjudicator.challenge_some h
         obtain ⟨proof, cand, hsupp, hcand, hheld⟩ := hinv.1 u (by
-          (simpa? [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hu says simpa only [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hu)) hune
+          (simpa? [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hu says simpa only [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hu)) hune
         exact ⟨proof, cand, hsupp, hcand, fun ss hss => hmono ss (hheld ss hss)⟩
     | checkpoint c' proof0 cand0 =>
       by_cases hcc : c' = r.V
@@ -10347,7 +10347,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
           holds_of_mem_received (List.mem_append_left net.received hss)⟩
       · obtain ⟨-, rfl⟩ := Adjudicator.checkpoint_some h
         obtain ⟨proof, cand, hsupp, hcand, hheld⟩ := hinv.1 u (by
-          (simpa? [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hu says simpa only [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hu)) hune
+          (simpa? [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hu says simpa only [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hu)) hune
         exact ⟨proof, cand, hsupp, hcand, fun ss hss => hmono ss (hheld ss hss)⟩
     | conclude c' ss0 =>
       by_cases hcc : c' = r.V
@@ -10357,7 +10357,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
         cases hu
       · obtain ⟨-, rfl⟩ := Adjudicator.conclude_some h
         obtain ⟨proof, cand, hsupp, hcand, hheld⟩ := hinv.1 u (by
-          (simpa? [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hu says simpa only [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hu)) hune
+          (simpa? [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hu says simpa only [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hu)) hune
         exact ⟨proof, cand, hsupp, hcand, fun ss hss => hmono ss (hheld ss hss)⟩
   · intro u ch hst
     cases op with
@@ -10386,7 +10386,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
       · obtain ⟨_, _, _, _, _, _, _, _, hs, _, _, _⟩ := Adjudicator.transfer_some h
         obtain ⟨hturn, proof, hsupp, hheld⟩ := hinv.2 u ch (by
           (simpa? [Adjudicator.statusOf_of_status hs, Adjudicator.statusOf_setStatus,
-            if_neg (Ne.symm hac)] using hst says simpa only [Adjudicator.statusOf_of_status hs, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hac)] using hst))
+            ite_eq_right (Ne.symm hac)] using hst says simpa only [Adjudicator.statusOf_of_status hs, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hac)] using hst))
         exact ⟨hturn, proof, hsupp, fun ss hss => hmono ss (hheld ss hss)⟩
     | reclaim l v =>
       by_cases hlc : l = r.V
@@ -10402,7 +10402,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
         split at hst3 <;> cases hst3
       · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hsr, _, _⟩ := Adjudicator.reclaim_some h
         obtain ⟨hturn, proof, hsupp, hheld⟩ := hinv.2 u ch (by
-          (simpa? [hsr, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hlc)] using hst says simpa only [hsr, FixedPart.address_eq, Adjudicator.statusOf_setStatus, if_neg (Ne.symm hlc)] using hst))
+          (simpa? [hsr, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hlc)] using hst says simpa only [hsr, FixedPart.address_eq, Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hlc)] using hst))
         exact ⟨hturn, proof, hsupp, fun ss hss => hmono ss (hheld ss hss)⟩
     | challenge c' proof0 cand0 =>
       by_cases hcc : c' = r.V
@@ -10415,7 +10415,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
           holds_of_mem_received (List.mem_append_left net.received hss)⟩
       · obtain ⟨-, rfl⟩ := Adjudicator.challenge_some h
         obtain ⟨hturn, proof, hsupp, hheld⟩ := hinv.2 u ch (by
-          (simpa? [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hst says simpa only [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hst))
+          (simpa? [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hst says simpa only [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hst))
         exact ⟨hturn, proof, hsupp, fun ss hss => hmono ss (hheld ss hss)⟩
     | checkpoint c' proof0 cand0 =>
       by_cases hcc : c' = r.V
@@ -10426,7 +10426,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
         cases hst
       · obtain ⟨-, rfl⟩ := Adjudicator.checkpoint_some h
         obtain ⟨hturn, proof, hsupp, hheld⟩ := hinv.2 u ch (by
-          (simpa? [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hst says simpa only [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hst))
+          (simpa? [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hst says simpa only [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hst))
         exact ⟨hturn, proof, hsupp, fun ss hss => hmono ss (hheld ss hss)⟩
     | conclude c' ss0 =>
       by_cases hcc : c' = r.V
@@ -10436,7 +10436,7 @@ theorem NetVOrigin_apply_step {apps : Apps E} {P : Participant} {r : Route E}
         cases hst
       · obtain ⟨-, rfl⟩ := Adjudicator.conclude_some h
         obtain ⟨hturn, proof, hsupp, hheld⟩ := hinv.2 u ch (by
-          (simpa? [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hst says simpa only [Adjudicator.statusOf_setStatus, if_neg (Ne.symm hcc)] using hst))
+          (simpa? [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hst says simpa only [Adjudicator.statusOf_setStatus, ite_eq_right (Ne.symm hcc)] using hst))
         exact ⟨hturn, proof, hsupp, fun ss hss => hmono ss (hheld ss hss)⟩
 
 /-- `NetVOrigin` holds for every network state reachable from genesis through `Nitro.participant`
