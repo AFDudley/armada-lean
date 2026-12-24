@@ -1,24 +1,21 @@
 # Handoff: armada-lean
 
-Written 2026-11-21 by session `01a1f9a0`.
+State as of 2026-12-23 (`integrated` @ `5d2e439`, linear history; all prior linked worktrees cleaned up).
 
-## What is to be done
+Design and scope references:
+- `armada-laconic/labbook/2026-11-20-temper-and-the-dsl.md` §3 (Charter `machine` replaces hand-written dispatch)
+- `armada-laconic/labbook/2026-12-09-charter-full-dsl-and-nitro-scope.md` (full Charter required; virtual channels in scope; legacy `exophial` work paused)
 
-1. **`lint_ok` is a ratchet.** It passes when no count is higher than `scripts/gate-baseline.json`, so an equal or a
-   lower count passes (`scripts/gate_extra.py:214`). Gate GRc of armada-laconic `docs/process.md` depends on it. The
-   operator ruling of 2026-11-14 (`AGENTS.md`, "Type-doctrine findings") requires zero findings with no stored number.
-2. **Pantograph worker packaging (operator ruling 2026-11-26, `docs/pantograph-worker-env.md`, session `7374f164`).**
-   Standardize `armada-lean` Lean proof workers on offline-built **Pantograph** (`stanford-centaur/Pantograph` `dev` @ `6479c9bb8ce67e94b24ffba57f59633b3da9b344` for `leanprover/lean4:v4.35.0`, zero fallback `leanprover-community/repl`; commit-boundary gate `scripts/gate_no_recompile.sh && scripts/check.sh` remains batch-only).
-   - Prerequisites already merged on `integrated`: `docs/pantograph-worker-env.md` (`8ff8d52`), committed LKB (`4dadec0`), `local_5090` judge tier (`515f33e`), and root `flake.nix` taking `exophial` as a flake input.
-   - **Pending (Correct-by-Construction — zero wrapper scripts):** once `exophial` ships its declarative `flake_output` build-graph oracle (`exo-6032`, `exo-f7ba`, `exo-f3e`) and single offline `packages.<system>.pantograph` export + closure/vintage helpers (`exo-888b`, `exo-0ac`, `exo-90f`), rehearse and file the `aln-*` Pantograph worker-packaging pebble directly against `flake_output` (consuming `exophial.packages.<system>.pantograph`, enforcing `disallowedReferences` on `exophial-gate`, and calling `exophial.lib.assertPantographVintage` — never touching `scripts/check.sh` or adding a wrapper script to `oracle_entrypoints`).
+## What is on `integrated` (`5d2e439`)
 
-## State
+- `ArmadaLean.HubCustodian` (FROST-only, zero delegate keys), `ArmadaLean.ArmadaNitro` (composed note-native Nitro adjudicator + pool), and `theorem_present` gate checks.
+- Landed `feat/fix-nitro-model-and-says` (`815dd15`, atop `feat/remove-hashes-only` `354fdfe`): deleted `--hashes-only` bypass, fixed `ArmadaNitro.lean` ghost-state bugs, added 0-`sorry` non-vacuity witness `ArmadaLean/Witness/ArmadaNitro.lean`, fixed fail-open `scripts/verify_says.sh` + `scripts/test_verify_says.py`.
+- Landed `w1-lean-shielded-fees-consensus` (`744d15e`) and `w3-lean-verify-says-clean` (`5d2e439`, Mathlib `ite_eq_right`/`getElem?_eq_none_iff` drift fixes).
+- `armada-laconic-mono/armada-sol/lakefile.toml` points cleanly at `../../armada-lean`.
 
-- `integrated` is on GitHub.
-- The strict check is parked on branch `gate/lean-port` (`f489d01`, worktree `.scratch/gate-lean`). lean-temper
-  `docs/design.md` §10 lists its four defects.
-- Open pebble `aln-c67` (`spec_check` reports a witness as blocked when the proof never uses the primitive's field)
-  is not part of this work.
-- `.exophial/cache/dry-run/e6f0a40d…` (a spec written by hand for the proof-level alias rule) and the worktree
-  `.scratch/base-ab5b476` came from a session that wrote them without agreement. Nothing depends on them, and they
-  can be deleted.
+## What is still open
+
+1. New Laconic / Nitro Hub contracts are authored directly in Charter (Mathlib-free) rather than extending `armada-lean`.
+2. Open Nitro liveness theorems (`ArmadaLean/Nitro/Liveness.lean`: 1 known false statement + 17 open theorems) remain to be closed for final zero-`sorry` sign-off.
+3. `lint_ok` ratchet cleanup (`scripts/gate-baseline.json`; preserved on branch `gate/no-ratchet` + child WIPs `cm/batch1`, `lh/03`, `rw/15`), `gate/lean-port`, `statement/held-to-ledger`, and open pebble `aln-c67` remain tracked on their branches / open spec.
+4. Legacy `exophial` Pantograph packaging (`exo-*` / `aln-*`) is paused; do not spend work on legacy `exophial`.
