@@ -1634,7 +1634,8 @@ def Pool.ContractState.transactEffect (s : Pool.ContractState) (verify : Pool.Ve
       s.TransactPre verify caller pub bp proof unshieldToken records o}) :
     Pool.ContractState :=
   let spent' :=
-    (markSpent (s.spent bp.treeNumber) (List.ofFn pub.nullifiers)).getD (s.spent bp.treeNumber)
+    (markSpent (s.spent bp.treeNumber) (List.ofFn pub.nullifiers)).get
+      _openings.2.2.2.2.2.2.2.1
   let newLeaves := match unshieldToken with
     | some _ => (List.ofFn pub.commitmentsOut).dropLast
     | none => List.ofFn pub.commitmentsOut
@@ -1680,7 +1681,8 @@ def Pool.ContractState.transactOwnedEffect (s : Pool.ContractState) (verify : Po
       s.TransactOwnedPre verify caller pub bp proof records o}) :
     Pool.ContractState :=
   let spent' :=
-    (markSpent (s.spent bp.treeNumber) (List.ofFn pub.nullifiers)).getD (s.spent bp.treeNumber)
+    (markSpent (s.spent bp.treeNumber) (List.ofFn pub.nullifiers)).get
+      _openings.2.2.2.2.2.2.2.2.2.1
   { s with
       trees := insertLeaves s.trees (List.ofFn pub.commitmentsOut),
       spent := fun n => if n = bp.treeNumber then spent' else s.spent n,

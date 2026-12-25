@@ -2732,11 +2732,10 @@ theorem Pool.apply_forward_refinement (verify : Pool.Verifier) (hReal : verify.R
       rw [hNullify]; rfl
     have hSpent :
         (fun n => if n = bp.treeNumber then
-            (markSpent (rs.state.spent bp.treeNumber) (List.ofFn pub.nullifiers)).getD
-              (rs.state.spent bp.treeNumber)
+            (markSpent (rs.state.spent bp.treeNumber) (List.ofFn pub.nullifiers)).get hIsSome
           else rs.state.spent n) = (fun n => if n = bp.treeNumber then spent' else rs.state.spent n) := by
       funext n
-      simp only [hNullify, Option.getD_some]
+      simp only [hNullify, Option.get_some]
     rcases hu : bp.unshield with _ | u
     · refine ⟨.transact caller pub bp proof none records openings, ?_⟩
       have hNoneOutputs : transactAllOutputs w = newNotes := by
@@ -2799,11 +2798,10 @@ theorem Pool.apply_forward_refinement (verify : Pool.Verifier) (hReal : verify.R
       rw [hNullify]; rfl
     have hSpent :
         (fun n => if n = bp.treeNumber then
-            (markSpent (rs.state.spent bp.treeNumber) (List.ofFn pub.nullifiers)).getD
-              (rs.state.spent bp.treeNumber)
+            (markSpent (rs.state.spent bp.treeNumber) (List.ofFn pub.nullifiers)).get hIsSome
           else rs.state.spent n) = (fun n => if n = bp.treeNumber then spent' else rs.state.spent n) := by
       funext n
-      simp only [hNullify, Option.getD_some]
+      simp only [hNullify, Option.get_some]
     have hTrees : insertLeaves rs.state.trees (List.ofFn pub.commitmentsOut) =
         insertLeaves rs.state.trees ((ownedNewNotes w).map hashCommitment) := by
       rw [hCommitmentsOut]
@@ -3038,28 +3036,28 @@ theorem Pool.apply_backward_refinement (verify : Pool.Verifier) (hReal : verify.
         rw [transactAllOutputs, List.map_ofFn]
         exact congrArg List.ofFn (funext fun j => hC.outputs j)
       have hSpent :
-          (fun n => if n = bp.treeNumber then spent' else s.state.spent n) =
+          (fun n => if n = bp.treeNumber then spent' else s.state.contract.spent n) =
           (fun n => if n = bp.treeNumber then
-              (markSpent (s.state.spent bp.treeNumber) (List.ofFn pub.nullifiers)).getD
-                (s.state.spent bp.treeNumber)
-            else s.state.spent n) := by
+              (markSpent (s.state.contract.spent bp.treeNumber) (List.ofFn pub.nullifiers)).get hIsSome
+            else s.state.contract.spent n) := by
         funext n
         have hNullify' :
-            markSpent (s.state.spent bp.treeNumber) (List.ofFn pub.nullifiers) = some spent' :=
+            markSpent (s.state.contract.spent bp.treeNumber) (List.ofFn pub.nullifiers) = some spent' :=
           hNullify
-        simp only [hNullify', Option.getD_some]
+        simp only [hNullify', Option.get_some]
       cases unshieldToken with
       | none =>
         unfold Pool.ContractState.transactEffect at ht
         dsimp only at ht
         subst ht
+        rw [← hSpent]
         rcases hu : bp.unshield with _ | u
         · refine ⟨_, Step.transact caller w pub bp hN hM hC hBound hAdapt (transactAllOutputs w)
             (by show UnshieldRefines w bp.unshield _; rw [hu]; exact rfl)
             rest spent' records' openings hRoot hRemove hNullify hRecords, ?_⟩
           unfold PoolState.contract
           dsimp only
-          rw [hCommitmentsOut, hSpent, hReg]
+          rw [hCommitmentsOut, hReg]
           congr 1
           funext t
           simp only [withdrawn, hu, Nat.sub_zero, ite_self]
@@ -3071,6 +3069,7 @@ theorem Pool.apply_backward_refinement (verify : Pool.Verifier) (hReal : verify.
         unfold Pool.ContractState.transactEffect at ht
         dsimp only at ht
         subst ht
+        rw [← hSpent]
         rcases hu : bp.unshield with _ | u
         · exfalso
           rw [hu] at hUnshield
@@ -3103,7 +3102,7 @@ theorem Pool.apply_backward_refinement (verify : Pool.Verifier) (hReal : verify.
             unfold PoolState.contract
             dsimp only
             rw [hCommitmentsOut, hl', List.map_append, List.map_singleton, List.dropLast_concat,
-              hSpent, hReg, hu]
+              hReg, hu]
     · rw [dif_neg hPre] at h
       exact absurd h (by (simp? says simp only [reduceCtorEq, not_false_eq_true]))
   | transactOwned caller pub bp proof records openings =>
@@ -3122,14 +3121,13 @@ theorem Pool.apply_backward_refinement (verify : Pool.Verifier) (hReal : verify.
       have hSpent :
           (fun n => if n = bp.treeNumber then spent' else s.state.spent n) =
           (fun n => if n = bp.treeNumber then
-              (markSpent (s.state.spent bp.treeNumber) (List.ofFn pub.nullifiers)).getD
-                (s.state.spent bp.treeNumber)
+              (markSpent (s.state.spent bp.treeNumber) (List.ofFn pub.nullifiers)).get hIsSome
             else s.state.spent n) := by
         funext n
         have hNullify' :
             markSpent (s.state.spent bp.treeNumber) (List.ofFn pub.nullifiers) = some spent' :=
           hNullify
-        simp only [hNullify', Option.getD_some]
+        simp only [hNullify', Option.get_some]
       refine ⟨_, Step.transactOwned w pub bp hN hM hC caller hCaller hBound hAdapt hNoUnshield
         rest spent' openings hRoot hRemove hNullify, ?_⟩
       rw [← Option.some.inj h]
